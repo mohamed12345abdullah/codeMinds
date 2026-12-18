@@ -1,6 +1,7 @@
 import styles from './CourseDetailModal.module.css';
 import NotificationPage from '../notification/page';
 import { useState } from 'react';
+import { formatCoursePrice } from '../lib/price';
 
 enum notificationStatus{
     success = 'success',
@@ -92,7 +93,7 @@ export default function CourseDetailModal({courseDetails,onClose,isOpen}: {cours
 
                 <div className={styles.courseDetails}>
                     <h2>{courseDetails.title}</h2>
-                    <p className={styles.price}>${courseDetails.price?.toFixed(2)}</p>
+                    <p className={styles.price}>{formatCoursePrice(courseDetails.price)}</p>
                     <p className={styles.description}>{courseDetails.description}</p>
                     {courseDetails.avilableGroups && (
                         <div className={styles.groups}>
