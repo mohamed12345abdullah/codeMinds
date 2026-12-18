@@ -8,6 +8,7 @@ import CourseDetailModal from './CourseDetailModal';
 import { sendIpApi, verifyTokenApi } from '../apis/auth';
 import { getCourses } from '../apis/course';
 import {back_end_base_url} from "@/config/config"
+import { formatCoursePrice } from '../lib/price';
 
 const baseUrl = `${back_end_base_url}api`;
 // const baseUrl = "http://localhost:4000/api";
@@ -175,8 +176,6 @@ export default function CoursesPage() {
                 return;
             }
             setCourses(response.data);
-            showNotification("Courses fetched successfully!", notificationStatus.success);
-            console.log("Courses fetched successfull================:", response);
         } catch (error) {
             console.error("Error fetching courses:", error);
             showNotification("Error fetching courses!", notificationStatus.error);
@@ -258,16 +257,6 @@ export default function CoursesPage() {
         });
     };
 
-    useEffect(() => {
-        console.log("verify token");
-        const token=localStorage.getItem("token");
-        if(!token){
-            showNotification("Please login first!", notificationStatus.error);
-            return;
-        }
-        // verifyTokenApi();
-    }, []);
-
     return (
         <div className={styles.courses}>
             <Navbar />
@@ -308,7 +297,7 @@ export default function CoursesPage() {
                                   تفاصيل
                                 </button>
                                 <div className={styles.coursePrice}>
-                                    <span className={styles.price}>${courseDetails.price}</span>
+                                    <span className={styles.price}>{formatCoursePrice(courseDetails.price)}</span>
                                     <button
                                         onClick={() => handleEnroll(courseDetails._id || null)}
                                         className={styles.enrollButton}
