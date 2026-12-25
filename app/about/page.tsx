@@ -11,7 +11,7 @@ export default function AboutPage() {
             <main dir="rtl" style={pageWrap}>
                 <h1 style={h1Style}>عن Code Minds</h1>
                 <p>
-                    Code Minds أكاديمية صغيرة بتعلّم البرمجة للأطفال والمراهقين من سن 5 لحد 16 سنة.
+                    Code Minds أكاديمية صغيرة بتعلّم البرمجة للأطفال والمراهقين من سن 6 لحد 20 سنة.
                     بنشرح أونلاين، وبنحاول نخلي الطفل يجرّب ويكتب الكود بنفسه، مش بس يتفرج.
                 </p>
 

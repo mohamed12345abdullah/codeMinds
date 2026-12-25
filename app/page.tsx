@@ -16,29 +16,29 @@ import { FACEBOOK_URL, WHATSAPP_LABEL, WHATSAPP_TRIAL_URL, WHATSAPP_URL } from '
 // are driven by scroll progress on the sticky container below.
 const stages = [
     {
-        key: '5-7',
-        age: '٥–٧',
+        key: '6-9',
+        age: '٦–٩',
         course: 'Scratch Jr',
         text: 'أول لمسة للبرمجة — الطفل يركّب بلوكس ويعمل حكاية متحركة بنفسه.',
         tags: ['بداية', 'بدون قراءة'],
     },
     {
-        key: '8-10',
-        age: '٨–١٠',
+        key: '10-13',
+        age: '١٠–١٣',
         course: 'Scratch 3',
         text: 'ألعاب وقصص تفاعلية — الطفل يبني أول لعبة كاملة ويجربها بنفسه.',
         tags: ['تأسيس', 'مشروع نهائي'],
     },
     {
-        key: '11-13',
-        age: '١١–١٣',
+        key: '14-17',
+        age: '١٤–١٧',
         course: 'MIT App Inventor',
         text: 'يعمل تطبيق موبايل حقيقي ويجربه على تليفونه — وده اللي بيحمّس الأطفال.',
         tags: ['تطبيقات', 'مشروع على الموبايل'],
     },
     {
-        key: '14-16',
-        age: '١٤–١٦',
+        key: '18-20',
+        age: '١٨–٢٠',
         course: 'Python / Web',
         text: 'كود حقيقي بإيده — بايثون أو HTML و CSS، ومشروع كامل في الآخر.',
         tags: ['كود حقيقي', 'جاهز للي بعده'],
@@ -171,7 +171,7 @@ export default function HomePage() {
                         <span className={styles.pill}>أكاديمية برمجة للأطفال — أونلاين لايف</span>
                         <h1 className={styles.title}>
                             مسار واضح لابنك<br />
-                            من <span className={styles.titleAccent}>٥ لـ ١٦ سنة</span>
+                            من <span className={styles.titleAccent}>٦ لـ ٢٠ سنة</span>
                         </h1>
                         <p className={styles.sub}>
                             مش كورس وخلاص. مسار كامل: كل سن ليه الكورس المناسب، والطفل بيتنقل من مستوى

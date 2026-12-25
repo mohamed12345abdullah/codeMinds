@@ -11,7 +11,7 @@ export default function Footer() {
                     <img src={LOGO_URL} alt={BRAND_NAME} className={styles.mark} width={40} height={40} />
                     <div>
                         <div className={styles.name}>{BRAND_NAME}</div>
-                        <p className={styles.tagline}>أكاديمية برمجة للأطفال أونلاين — من ٥ لـ ١٦ سنة.</p>
+                        <p className={styles.tagline}>أكاديمية برمجة للأطفال أونلاين — من ٦ لـ ٢٠ سنة.</p>
                     </div>
                 </div>
 
