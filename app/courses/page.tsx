@@ -9,6 +9,7 @@ import { sendIpApi, verifyTokenApi } from '../apis/auth';
 import { getCourses } from '../apis/course';
 import {back_end_base_url} from "@/config/config"
 import { formatCoursePrice } from '../lib/price';
+import { WHATSAPP_LABEL, WHATSAPP_URL } from '../lib/site';
 
 const baseUrl = `${back_end_base_url}api`;
 // const baseUrl = "http://localhost:4000/api";
@@ -126,7 +127,9 @@ const groupB: Group={
 // ]
 
 
-export default function CoursesPage() {
+// `embedded` is set when the page is used inside the homepage: the homepage
+// already renders its own header, navbar and section title above it.
+export default function CoursesPage({ embedded = false }: { embedded?: boolean } = {}) {
 
         // In your component:
     const [isModalstudentOpen, setIsModalstudentOpen] = useState(false);
@@ -167,18 +170,26 @@ export default function CoursesPage() {
     const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [showMore, setShowMore] = useState(false);
+    const [isLoadingCourses, setIsLoadingCourses] = useState(true);
+    const [coursesFailed, setCoursesFailed] = useState(false);
 
+    // The courses API answers 401 to visitors who are not logged in, so an empty
+    // list is the normal case on the public site. No error toast: the Arabic
+    // empty state below is what the parent sees.
     const fetchCourses = async () => {
+        setIsLoadingCourses(true);
         try {
             const response = await getCourses();
             if(response instanceof Error){
-                showNotification("Error fetching courses!", notificationStatus.error);
+                setCoursesFailed(true);
                 return;
             }
-            setCourses(response.data);
+            setCourses(Array.isArray(response?.data) ? response.data : []);
         } catch (error) {
             console.error("Error fetching courses:", error);
-            showNotification("Error fetching courses!", notificationStatus.error);
+            setCoursesFailed(true);
+        } finally {
+            setIsLoadingCourses(false);
         }
     };
     useEffect(() => {
@@ -258,34 +269,38 @@ export default function CoursesPage() {
     };
 
     return (
-        <div className={styles.courses}>
-            <Navbar />
+        <div className={`${styles.courses} ${embedded ? styles.embedded : ''}`}>
+            {!embedded && <Navbar />}
             <div className={styles.container}>
-                <div className={styles.header}>
-                    <h2>Our Courses</h2>
-                    <p>Explore our selection of robotics courses</p>
-                </div>
+                {!embedded && (
+                    <div className={styles.header}>
+                        <h2>الكورسات</h2>
+                        <p>اختار الكورس المناسب لطفلك</p>
+                    </div>
+                )}
 
                 <div className={styles.grid}>
                     {courses.slice(0, showMore ? courses.length : 3).map((courseDetails:Course) => (
                         <div key={courseDetails._id} className={styles.courseCard}>
                             <div className={styles.courseImage}>
-                                <img 
-                                    src={courseDetails.imageUrl}
-                                    alt={courseDetails.title}
-                                    className={styles.courseImage}
-                                />
+                                {courseDetails.imageUrl && (
+                                    <img
+                                        src={courseDetails.imageUrl}
+                                        alt={courseDetails.title}
+                                        className={styles.courseImage}
+                                    />
+                                )}
                             </div>
                             <div className={styles.courseContent}>
                                 <h3>{courseDetails.title}</h3>
                                 <p>
-                                    {courseDetails.description.length > 120
-                                        ? `${courseDetails.description.substring(0, 120)}...`
+                                    {(courseDetails.description ?? '').length > 120
+                                        ? `${(courseDetails.description ?? '').substring(0, 120)}...`
                                         : courseDetails.description}
                                 </p>
                                 <div className={styles.courseMeta}>
-                                    <div> {courseDetails.isOpen ? 'Open' : 'Closed'}</div>
-                                    {(courseDetails.avilableGroups && courseDetails.avilableGroups.length > 0) && <div> next group start in {courseDetails.avilableGroups?.[0].startDate}</div>}
+                                    <div> {courseDetails.isOpen ? 'متاح للتسجيل' : 'التسجيل مقفول'}</div>
+                                    {(courseDetails.avilableGroups && courseDetails.avilableGroups.length > 0) && <div> أقرب مجموعة تبدأ {courseDetails.avilableGroups?.[0].startDate}</div>}
                                 </div>
                                 <button 
                                     className={styles.courseButton}
@@ -312,6 +327,21 @@ export default function CoursesPage() {
                         </div>
                     ))}
                 </div>
+                {!isLoadingCourses && (courses.length === 0 || coursesFailed) && (
+                    <div className={styles.emptyState}>
+                        <span className={styles.emptyIcon}>💬</span>
+                        <h3>الكورسات بتتحدث</h3>
+                        <p>كلمنا على واتساب وهنقولك الكورسات المتاحة والمواعيد.</p>
+                        <a
+                            href={WHATSAPP_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.emptyButton}
+                        >
+                            {WHATSAPP_LABEL}
+                        </a>
+                    </div>
+                )}
                 {courses.length > 3 && (
                     <div style={{ textAlign: 'center', marginTop: '2rem' }}>
                         <button
@@ -340,7 +370,7 @@ export default function CoursesPage() {
                                 e.currentTarget.style.boxShadow = '0 2px 8px rgba(79, 70, 229, 0.08)';
                             }}
                         >
-                            {showMore ? 'Show Less' : 'Show More'}
+                            {showMore ? 'شوف أقل' : 'شوف المزيد'}
                         </button>
                     </div>
                 )}

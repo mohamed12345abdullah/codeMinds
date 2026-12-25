@@ -1,0 +1,86 @@
+/* ═══════════════════════════════════════════════════════════════
+   CodeMinds theme — the one stylesheet every page can adopt.
+   Import it once (app/layout.tsx) and wrap a page in `.cm-theme`.
+   Nothing here is page specific: colours live in variables only.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Brand colours (light) ─────────────────────────────────── */
+  --cm-g900: #06301f;   /* deep green */
+  --cm-g700: #0b6b43;
+  --cm-g600: #128a55;   /* green */
+  --cm-g500: #16a34a;   /* accent */
+  --cm-g400: #22c55e;
+  --cm-mint: #e9f7ef;
+  --cm-mint2: #f4fbf7;  /* off-white */
+
+  /* ── Roles (light) ─────────────────────────────────────────── */
+  --cm-bg: #ffffff;
+  --cm-bg-soft: var(--cm-mint2);
+  --cm-surface: #ffffff;
+  --cm-ink: #0d1f18;
+  --cm-muted: #5a6b63;
+  --cm-line: #d9ebe1;
+  --cm-heading: var(--cm-g900);
+  --cm-brand: var(--cm-g600);
+  --cm-brand-deep: var(--cm-g900);
+  --cm-accent: var(--cm-g500);
+  --cm-on-brand: #ffffff;
+  --cm-on-brand-soft: #cfe9db;
+  --cm-shadow-card: 0 10px 26px rgba(6, 48, 31, 0.06);
+  --cm-shadow-lift: 0 18px 40px rgba(6, 48, 31, 0.1);
+  --cm-shadow-brand: 0 8px 22px rgba(18, 138, 85, 0.28);
+  --cm-font-ar: 'Noto Sans Arabic', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ── Dark theme: green on near-black, same accent ────────────── */
+[data-theme='dark'] {
+  --cm-bg: #06120c;
+  --cm-bg-soft: #08180f;
+  --cm-surface: #0b1e14;
+  --cm-ink: #e7f5ec;
+  --cm-muted: #9db5a8;
+  --cm-line: #1c3a29;
+  --cm-heading: #eafaf1;
+  --cm-brand: #16a34a;
+  --cm-brand-deep: #04150e;
+  --cm-accent: #16a34a;
+  --cm-mint: #0f2b1d;
+  --cm-mint2: #0b1f15;
+  --cm-on-brand: #ffffff;
+  --cm-on-brand-soft: #9fd3b6;
+  --cm-shadow-card: 0 10px 26px rgba(0, 0, 0, 0.35);
+  --cm-shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --cm-shadow-brand: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Scope: a page opts in by wrapping itself in .cm-theme ───── */
+/* These are the names the older pages and shared components already use,
+   so one class is enough to put an existing page on the new palette. */
+.cm-theme {
+  --background: var(--cm-bg);
+  --foreground: var(--cm-ink);
+  --text: var(--cm-ink);
+  --text-light: var(--cm-muted);
+  --primary: var(--cm-accent);
+  --primary-dark: var(--cm-brand);
+  --secondary: var(--cm-g400);
+  --accent-color: var(--cm-accent);
+  --border: var(--cm-line);
+  --card-bg: var(--cm-surface);
+  --nav-bg: var(--cm-surface);
+  --nav-text: var(--cm-ink);
+  --input-bg: var(--cm-surface);
+  --input-border: var(--cm-line);
+  --hover-bg: var(--cm-mint);
+  --card-shadow: rgba(6, 48, 31, 0.12);
+
+  background-color: var(--cm-bg);
+  color: var(--cm-ink);
+  font-family: var(--cm-font-ar);
+}
+
+.cm-theme ::selection {
+  background: var(--cm-mint);
+  color: var(--cm-g900);
+}
