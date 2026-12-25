@@ -17,7 +17,9 @@ export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
-        <header className={styles.header}>
+        // The bar is always Arabic. Without an explicit dir it mirrors on any
+        // page whose content is not already inside an RTL wrapper.
+        <header className={styles.header} dir="rtl">
             <div className={styles.inner}>
                 <Link href="/" className={styles.logo} aria-label={BRAND_NAME}>
                     <img src={LOGO_URL} alt={BRAND_NAME} className={styles.mark} width={38} height={38} />
