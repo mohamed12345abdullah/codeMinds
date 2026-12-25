@@ -82,7 +82,7 @@ export default function SignUpPage() {
 
         if (!username || !email || !password) {
             setNotifi({
-                text: 'All fields are required',
+                text: 'لازم تكمّل كل الخانات',
                 status: notificationStatus.error,
                 key: Date.now()
             });
@@ -91,7 +91,7 @@ export default function SignUpPage() {
 
         if (!email.includes('@')) {
             setNotifi({
-                text: 'Please enter a valid email',
+                text: 'اكتب إيميل صحيح',
                 status: notificationStatus.warning,
                 key: Date.now()
             });
@@ -100,7 +100,7 @@ export default function SignUpPage() {
 
         if (password.length < 8) {
             setNotifi({
-                text: 'Password must be at least 8 characters',
+                text: 'كلمة السر لازم ٨ حروف على الأقل',
                 status: notificationStatus.warning,
                 key: Date.now()
             });
@@ -132,14 +132,14 @@ export default function SignUpPage() {
             }
             if (responseMsg.includes('Failed to fetch')) {
                 setNotifi({
-                    text: 'Failed to connect to server',
+                    text: 'مش قادرين نوصل للسيرفر، جرّب تاني',
                     status: notificationStatus.error,
                     key: Date.now()
                 });
             }
 
         } catch (error: any) {
-            let errorMessage = 'An error occurred';
+            let errorMessage = 'حصل خطأ، جرّب تاني';
             errorMessage = error.message;
             setNotifi({
                 text: errorMessage,
@@ -157,17 +157,17 @@ export default function SignUpPage() {
                 inside the flex panel it was centred vertically and squashed to
                 its content width, which is what pushed the bar into the form. */}
             <Navbar />
-            <div className={styles.signup}>
+            <div className={styles.signup} dir="rtl" lang="ar">
             <div className={styles.container}>
                 <div className={styles.header}>
-                    <h2>Sign up to your account</h2>
+                    <h2>اعمل حساب جديد</h2>
                 </div>
                 <form className={styles.form} onSubmit={handleSubmit}>
                     <div className={styles.formGroup}>
                         <input
                             type="text"
                             required
-                            placeholder="Username"
+                            placeholder="اسم المستخدم"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             className={styles.input}
@@ -177,7 +177,7 @@ export default function SignUpPage() {
                         <input
                             type="email"
                             required
-                            placeholder="Email"
+                            placeholder="الإيميل"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             className={styles.input}
@@ -187,7 +187,7 @@ export default function SignUpPage() {
                         <input
                             type="password"
                             required
-                            placeholder="Password"
+                            placeholder="كلمة السر"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             className={styles.input}
@@ -197,7 +197,7 @@ export default function SignUpPage() {
                         <input
                             type="text"
                             required
-                            placeholder="Phone number"
+                            placeholder="رقم الموبايل"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
                             className={styles.input}
@@ -208,7 +208,7 @@ export default function SignUpPage() {
                         disabled={loading}
                         className={styles.submitButton}
                     >
-                        {loading ? 'Signing up...' : 'Sign up'}
+                        {loading ? 'بنسجّل...' : 'سجّل'}
                     </button>
                     {responseMsg && <p className={styles.importantMsg}>{responseMsg}</p>}
 
@@ -239,8 +239,8 @@ export default function SignUpPage() {
                   </button>
                 </div>
                 <p className={styles.link}>
-                    Already have an account?{' '}
-                    <Link href="/login">Sign in</Link>
+                    عندك حساب بالفعل؟{' '}
+                    <Link href="/login">سجّل دخول</Link>
                 </p>
             </div>
             </div>

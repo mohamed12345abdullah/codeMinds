@@ -83,17 +83,37 @@ form:hover{
     font-size: 16px;
 }
 
-.login-container #forgetPassword{
+/* "Forgot password?" is a real <button> so a keyboard can reach it and Enter
+   opens the reset modal. It has to undo the generic .login-container button
+   look (full width, bordered, filled) to stay a quiet text link. */
+.login-container .forgotButton{
     margin-top: 10px;
+    width: auto;
+    align-self: center;
+    padding: 6px 10px;
+    border: none;
+    box-shadow: none;
+    background: none;
     text-align: center;
     font-size: 16px;
+    font-weight: 500;
     color: var(--text);
+    text-decoration: underline;
     cursor: pointer;
     transition: color 0.3s ease;
 }
 
-.login-container #forgetPassword:hover{
+.login-container .forgotButton:hover{
+    background: none;
+    box-shadow: none;
     color: var(--primary);
+    transform: none;
+}
+
+.login-container .forgotButton:focus-visible{
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
 }
 
 .login-container button{
@@ -168,24 +188,44 @@ button:hover {
     align-items: center;
 }
 
-.password-toggle {
+/* Room for the show/hide control: the field is RTL, so the text starts at the
+   right and the control sits at the left end. */
+.login-container .password-input-wrapper .input {
+    padding-left: 72px;
+}
+
+/* Same for the show/hide password control: a real button, reset back to a
+   quiet inline control instead of the full-width submit look. */
+.login-container .password-toggle {
     position: absolute;
-    right: 10px;
+    left: 10px;
     top: 50%;
     transform: translateY(-50%);
+    width: auto;
     background: none;
     border: none;
+    box-shadow: none;
     color: var(--text-light);
     cursor: pointer;
     padding: 5px;
     font-size: 0.9rem;
+    font-weight: 500;
     transition: color 0.2s;
 }
 
-.password-toggle:hover {
+.login-container .password-toggle:hover {
+    background: none;
+    box-shadow: none;
+    border-color: transparent;
     color: var(--text);
     transform: translateY(-50%);
     transition: color 0.2s;
+}
+
+.login-container .password-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
 

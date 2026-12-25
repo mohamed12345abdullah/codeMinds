@@ -53,8 +53,8 @@ export default function LoginPage() {
         const rememberMe = rememberMeRef.current?.checked;
 
         if (!email || !password) {
-            showNotification("Email or password is required", notificationStatus.warning);
-            setResponseMsg("Email or password is required");
+            showNotification("اكتب الإيميل وكلمة السر", notificationStatus.warning);
+            setResponseMsg("اكتب الإيميل وكلمة السر");
             return;
         }
         // if (!email.includes("@")) {
@@ -79,45 +79,47 @@ export default function LoginPage() {
             }
         } catch (error) {
             console.log(error);
-            showNotification("Login failed. Please try again.", notificationStatus.error);
-            setResponseMsg("Login failed. Please try again.");
+            showNotification("الدخول مش ناجح، جرّب تاني.", notificationStatus.error);
+            setResponseMsg("الدخول مش ناجح، جرّب تاني.");
         }
     }
 
     return (
         <>
             <Navbar />
-            <div className="login-container">
+            <div className="login-container" dir="rtl" lang="ar">
                 <form onSubmit={handleLogin}>
-                    <h1>Login</h1>
+                    <h1>تسجيل الدخول</h1>
                     
                     <div>
-                        <label htmlFor="email">Email</label>
+                        <label htmlFor="email">الإيميل</label>
                         <input 
                             className="input" 
                             type="text" 
                             id="email"
-                            placeholder="Enter your email" 
+                            placeholder="اكتب إيميلك" 
                             ref={emailRef} 
                         />
                     </div>
 
                     <div className="password-container">
-                        <label htmlFor="password">Password</label>
+                        <label htmlFor="password">كلمة السر</label>
                         <div className="password-input-wrapper">
                             <input 
                                 className="input" 
                                 type={showPassword ? "text" : "password"}
                                 id="password"
-                                placeholder="Enter your password"
+                                placeholder="اكتب كلمة السر"
                                 ref={passwordRef} 
                             />
-                            <p
+                            <button
+                                type="button"
                                 className="password-toggle"
                                 onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? "إخفاء كلمة السر" : "إظهار كلمة السر"}
                             >
-                                {showPassword ? "Hide" : "Show"}
-                            </p>
+                                {showPassword ? "إخفاء" : "إظهار"}
+                            </button>
                         </div>
                     </div>
 
@@ -128,15 +130,18 @@ export default function LoginPage() {
                             ref={rememberMeRef} 
                             defaultChecked={false}
                         />
-                        <label htmlFor="rememberMe">Remember me</label>
+                        <label htmlFor="rememberMe">افتكرني</label>
                     </div>
-                    <div id="forgetPassword"
-                    onClick={() => setIsForgotPasswordModalOpen(true)}
+                    <button
+                        type="button"
+                        id="forgetPassword"
+                        className="forgotButton"
+                        onClick={() => setIsForgotPasswordModalOpen(true)}
                     >
-                            Forgot Password?
-                    </div>
+                        نسيت كلمة السر؟
+                    </button>
                 
-                    <button type="submit">Login</button>
+                    <button type="submit">دخول</button>
 
                     {responseMsg && <p className="importantMsg">{responseMsg}</p>}
                 </form>
@@ -162,7 +167,7 @@ export default function LoginPage() {
                     }}
                   >
                     <svg width="20" height="20" viewBox="0 0 48 48" style={{ marginRight: 8 }}><g><path fill="#4285F4" d="M43.611 20.083H42V20H24v8h11.303C34.73 32.091 29.865 35 24 35c-6.627 0-12-5.373-12-12s5.373-12 12-12c2.803 0 5.377.988 7.413 2.626l6.591-6.591C34.583 5.163 29.584 3 24 3 12.954 3 4 11.954 4 23s8.954 20 20 20c11.045 0 19.799-7.954 19.799-19 0-1.27-.138-2.507-.377-3.717z"/><path fill="#34A853" d="M6.306 14.691l6.571 4.819C14.655 16.108 19.001 13 24 13c2.803 0 5.377.988 7.413 2.626l6.591-6.591C34.583 5.163 29.584 3 24 3c-7.732 0-14.41 4.388-17.694 10.691z"/><path fill="#FBBC05" d="M24 43c5.522 0 10.522-1.885 14.413-5.126l-6.799-5.566C29.865 35 24 35 24 35c-5.865 0-10.73-2.909-13.303-7.091l-6.591 6.591C9.59 40.612 16.268 43 24 43z"/><path fill="#EA4335" d="M43.611 20.083H42V20H24v8h11.303c-1.377 3.091-5.303 7-11.303 7-6.627 0-12-5.373-12-12s5.373-12 12-12c2.803 0 5.377.988 7.413 2.626l6.591-6.591C34.583 5.163 29.584 3 24 3c-7.732 0-14.41 4.388-17.694 10.691z"/></g></svg>
-                    Continue with Google
+                    التسجيل باستخدام جوجل
                   </button>
                 </div>
                 <ForgotPasswordModal 
