@@ -266,7 +266,7 @@ export default function CoursesPage({ embedded = false }: { embedded?: boolean }
     };
 
     return (
-        <div className={`${styles.courses} ${embedded ? styles.embedded : ''}`}>
+        <div className={`cm-theme ${styles.courses} ${embedded ? styles.embedded : ''}`}>
             {!embedded && <Navbar />}
             <div className={styles.container}>
                 {!embedded && (

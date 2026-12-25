@@ -94,8 +94,9 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
 
     return (
         <>
+            <div className="cm-theme" dir="rtl" lang="ar">
             <Navbar />
-            <main className={styles.page} dir="rtl" lang="ar">
+            <main className={styles.page}>
                 <div className={styles.wrap}>
                     <nav className={styles.crumbs} aria-label="مسار التنقل">
                         <Link href="/courses">الكورسات</Link>
@@ -147,6 +148,7 @@ export default async function CoursePage({ params }: { params: Promise<{ id: str
                 </div>
             </main>
             <Footer />
+            </div>
         </>
     );
 }

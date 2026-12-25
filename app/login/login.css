@@ -145,6 +145,22 @@ button:hover {
     color: var(--text);
 }
 
+/* The submit is the primary action, so it gets the same green as the signup
+   button instead of the browser default grey, which read as disabled once the
+   page moved onto the light theme. */
+.login-container form > button[type="submit"]{
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.login-container form > button[type="submit"]:hover{
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+    color: #fff;
+}
+
 .importantMsg{
     color: rgb(247, 77, 26);
     font-size: 0.875rem;

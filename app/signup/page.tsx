@@ -156,8 +156,9 @@ export default function SignUpPage() {
             {/* The navbar is a sibling of the centred panel, not a child of it:
                 inside the flex panel it was centred vertically and squashed to
                 its content width, which is what pushed the bar into the form. */}
+            <div className="cm-theme" dir="rtl" lang="ar">
             <Navbar />
-            <div className={styles.signup} dir="rtl" lang="ar">
+            <div className={styles.signup}>
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h2>اعمل حساب جديد</h2>
@@ -242,6 +243,7 @@ export default function SignUpPage() {
                     عندك حساب بالفعل؟{' '}
                     <Link href="/login">سجّل دخول</Link>
                 </p>
+            </div>
             </div>
             </div>
             {notifi.text!= '' && <NotificationPage text={notifi.text} status={notifi.status} k={notifi.key} />}

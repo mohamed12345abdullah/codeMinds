@@ -87,8 +87,9 @@ export default function LoginPage() {
 
     return (
         <>
+            <div className="cm-theme" dir="rtl" lang="ar">
             <Navbar />
-            <div className="login-container" dir="rtl" lang="ar">
+            <div className="login-container">
                 <form onSubmit={handleLogin}>
                     <h1>تسجيل الدخول</h1>
                     
@@ -180,6 +181,7 @@ export default function LoginPage() {
                     onClose={() => setIsForgotPasswordModalOpen(false)}
                 />
                 {notifi && <NotificationPage text={notifi.text} status={notifi.status} k={notifi.key} />}
+            </div>
             </div>
         </>
     )
