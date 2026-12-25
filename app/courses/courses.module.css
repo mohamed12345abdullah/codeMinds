@@ -1,8 +1,11 @@
 .courses {
     min-height: 100vh;
     background-color: var(--background);
-    /* clears the fixed navbar so the page title is not tucked under it */
-    padding-top: 110px;
+    /* The navbar is sticky and sits in normal flow, so this page must not
+       reserve space for it: padding-top here pushed the whole bar 110px down
+       and left an empty band above it. The gap the title needs lives on
+       .header below. */
+    padding-top: 0;
     direction: rtl;
 }
 
@@ -21,6 +24,7 @@
 
 .header {
     text-align: center;
+    padding-top: 2.5rem;
     margin-bottom: 4rem;
 }
 
