@@ -59,6 +59,36 @@
     color: var(--primary);
 }
 
+/* Signup sits next to "دخول" as a quiet text link. The bar already carries two
+   button-shaped actions, so a third button here would fight the green CTA. */
+.signupLink {
+    white-space: nowrap;
+}
+
+/* Below the text-link breakpoint the links are hidden, so signup gets its own
+   small outlined control in the bar: still secondary to the green CTA, still
+   one tap away instead of two. */
+.mobileSignup {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--nav-text);
+    background: var(--card-bg);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.mobileSignup:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
 .spacer {
     flex: 1;
 }
@@ -145,7 +175,7 @@
     display: none;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1080px) {
     .inner {
         padding: 0 16px;
         gap: 12px;
@@ -174,6 +204,10 @@
 
     .menuButton {
         display: block;
+    }
+
+    .mobileSignup {
+        display: inline-flex;
     }
 
     .mobileMenu {

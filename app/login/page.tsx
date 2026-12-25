@@ -8,6 +8,7 @@ import Navbar from "../components/Navbar";
 import ForgotPasswordModal from "./forgerPasswordModal";
 import { verifyTokenApi } from "../apis/auth";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoginPage() {
     const emailRef = useRef<HTMLInputElement>(null);
@@ -170,6 +171,10 @@ export default function LoginPage() {
                     التسجيل باستخدام جوجل
                   </button>
                 </div>
+                <p className="authSwitch">
+                    معندكش حساب؟{' '}
+                    <Link href="/signup">اعمل حساب جديد</Link>
+                </p>
                 <ForgotPasswordModal 
                     isOpen={isForgotPasswordModalOpen}
                     onClose={() => setIsForgotPasswordModalOpen(false)}

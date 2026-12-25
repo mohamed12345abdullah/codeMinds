@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import styles from './Navbar.module.css';
 import ThemeToggle from './ThemeToggle';
@@ -15,6 +15,18 @@ const links = [
 
 export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    // A signed-in visitor never sees a signup link. The token is read after mount
+    // for the same reason the theme toggle does it that way: localStorage does
+    // not exist while the page is rendered on the server.
+    const [isSignedIn, setIsSignedIn] = useState(false);
+
+    useEffect(() => {
+        try {
+            setIsSignedIn(!!localStorage.getItem('token'));
+        } catch {
+            /* private mode: leave it as a visitor */
+        }
+    }, []);
 
     return (
         // The bar is always Arabic. Without an explicit dir it mirrors on any
@@ -31,6 +43,11 @@ export default function Navbar() {
                         <Link key={l.href} href={l.href} className={styles.link}>{l.label}</Link>
                     ))}
                     <Link href="/login" className={styles.link}>دخول</Link>
+                    {!isSignedIn && (
+                        <Link href="/signup" className={`${styles.link} ${styles.signupLink}`}>
+                            إنشاء حساب
+                        </Link>
+                    )}
                 </nav>
 
                 <span className={styles.spacer} />
@@ -44,6 +61,12 @@ export default function Navbar() {
                         احجز حصة تجريبية
                     </a>
                 </div>
+
+                {/* Below 1000px the text links are hidden, so signup gets its own
+                    quiet control in the bar instead of living only in the menu. */}
+                {!isSignedIn && (
+                    <Link href="/signup" className={styles.mobileSignup}>إنشاء حساب</Link>
+                )}
 
                 <button
                     type="button"
@@ -63,7 +86,9 @@ export default function Navbar() {
                     </Link>
                 ))}
                 <Link href="/login" className={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>دخول</Link>
-                <Link href="/signup" className={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>إنشاء حساب</Link>
+                {!isSignedIn && (
+                    <Link href="/signup" className={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>إنشاء حساب</Link>
+                )}
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.mobileGhost}>
                     {WHATSAPP_LABEL}
                 </a>

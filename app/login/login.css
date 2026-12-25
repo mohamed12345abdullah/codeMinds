@@ -1,12 +1,21 @@
+/* The navbar already takes 74px of the screen, so the panel only gets what is
+   left. With min-height:100vh plus a 50px top margin the page ran past the fold
+   and the "no account yet?" line under the form was cut off. */
 .login-container{
-    margin-top: 50px;
+    margin-top: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: calc(100vh - 74px);
     width: 100%;
     padding: 20px;
+}
+
+@media (max-width: 1080px) {
+    .login-container{
+        min-height: calc(100vh - 66px);
+    }
 }
 
 form{
@@ -232,3 +241,23 @@ button:hover {
 
 
 
+
+/* Pairs with the line at the bottom of /signup: same place under the Google
+   button, same wording pattern, so the two pages read as one flow. */
+.login-container .authSwitch {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: var(--primary);
+    text-align: center;
+}
+
+.login-container .authSwitch a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.login-container .authSwitch a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
