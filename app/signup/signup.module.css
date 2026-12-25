@@ -1,10 +1,14 @@
+/* The navbar is a sibling of this panel now, so this element only has to
+   centre the form in the space the navbar leaves. Before, the navbar was a
+   child of this flex row, so align-items:center parked it in the middle of the
+   page and justify-content:center shrank it to its content width. */
 .signup {
-    min-height: 100vh;
+    min-height: calc(100vh - 74px);
     background-color: var(--background);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-top: 80px; /* For fixed navbar */
+    padding: 2rem 0 3rem;
 }
 
 .container {
@@ -105,6 +109,12 @@
 }
 
 /* Responsive Design */
+@media (max-width: 1000px) {
+    .signup {
+        min-height: calc(100vh - 66px);
+    }
+}
+
 @media (max-width: 480px) {
     .container {
         padding: 1.5rem;

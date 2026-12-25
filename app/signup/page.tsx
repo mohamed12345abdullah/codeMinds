@@ -152,8 +152,12 @@ export default function SignUpPage() {
     };
 
     return (
-        <div className={styles.signup}>
+        <>
+            {/* The navbar is a sibling of the centred panel, not a child of it:
+                inside the flex panel it was centred vertically and squashed to
+                its content width, which is what pushed the bar into the form. */}
             <Navbar />
+            <div className={styles.signup}>
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h2>Sign up to your account</h2>
@@ -239,7 +243,8 @@ export default function SignUpPage() {
                     <Link href="/login">Sign in</Link>
                 </p>
             </div>
+            </div>
             {notifi.text!= '' && <NotificationPage text={notifi.text} status={notifi.status} k={notifi.key} />}
-        </div>
+        </>
     );
 }
