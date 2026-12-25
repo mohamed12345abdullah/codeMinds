@@ -84,6 +84,12 @@
     padding: 2rem;
 }
 
+/* "C++" is the only Latin-heavy course name: without this the RTL paragraph
+   renders it as "++C". Alignment is untouched, only the run direction. */
+.courseContent h3 {
+    unicode-bidi: plaintext;
+}
+
 .courseTitle {
     font-size: 1.5rem;
     color: var(--foreground);

@@ -1,10 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import NotificationPage from '../notification/page';
 import Navbar from '../components/Navbar';
 import styles from './courses.module.css';
-import CourseDetailModal from './CourseDetailModal';
 import { sendIpApi, verifyTokenApi } from '../apis/auth';
 import { getCourses } from '../apis/course';
 import {back_end_base_url} from "@/config/config"
@@ -167,8 +167,6 @@ export default function CoursesPage({ embedded = false }: { embedded?: boolean }
         status: notificationStatus.success,
         key: Date.now()
     });
-    const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
-    const [isModalOpen, setIsModalOpen] = useState(false);
     const [isLoadingCourses, setIsLoadingCourses] = useState(true);
     const [coursesFailed, setCoursesFailed] = useState(false);
 
@@ -301,15 +299,14 @@ export default function CoursesPage({ embedded = false }: { embedded?: boolean }
                                     <div> {courseDetails.isOpen ? 'متاح للتسجيل' : 'التسجيل مقفول'}</div>
                                     {(courseDetails.avilableGroups && courseDetails.avilableGroups.length > 0) && <div> أقرب مجموعة تبدأ {courseDetails.avilableGroups?.[0].startDate}</div>}
                                 </div>
-                                <button 
+                                {/* "تفاصيل" is a real link, not a modal trigger: the
+                                    course has its own URL, so a parent can share it. */}
+                                <Link
+                                    href={`/courses/${courseDetails._id}`}
                                     className={styles.courseButton}
-                                    onClick={() => {
-                                        setSelectedCourse(courseDetails );
-                                        setIsModalOpen(true);
-                                    }}
                                 >
                                   تفاصيل
-                                </button>
+                                </Link>
                                 <div className={styles.coursePrice}>
                                     <span className={styles.price}>{formatCoursePrice(courseDetails.price)}</span>
                                     <button
@@ -343,13 +340,6 @@ export default function CoursesPage({ embedded = false }: { embedded?: boolean }
                 )}
             </div>
 
-            {selectedCourse && (
-                <CourseDetailModal 
-                courseDetails={selectedCourse}
-                isOpen={isModalOpen}
-                onClose={() => setIsModalOpen(false)}
-                />
-            )}
             {notifi && <NotificationPage key={notifi.key} text={notifi.text} status={notifi.status} k={notifi.key} />}
             
             {isModalstudentOpen && <StudentFormModal
