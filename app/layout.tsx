@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./theme.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,13 +24,20 @@ export const metadata: Metadata = {
   // },
 };
 
+// Sets data-theme before the first paint so a saved dark choice never flashes light.
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',(t==='dark'||t==='light')?t:(d?'dark':'light'));}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
 
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {children}

@@ -4,439 +4,345 @@ import Link from 'next/link';
 import styles from './page.module.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Slider from './components/Slider';
 import { useState, useEffect, useRef } from 'react';
 import Courses from './courses/page';
 import { sendIpApi } from './apis/auth';
+import { getCourses } from './apis/course';
 import NotificationPage from './notification/page';
-import {back_end_base_url} from "@/config/config"
-console.log("hello this is the back edn api ",back_end_base_url)
-const sliderSlides = [
+import { FACEBOOK_URL, WHATSAPP_LABEL, WHATSAPP_TRIAL_URL, WHATSAPP_URL } from './lib/site';
+
+// ─── Journey ──────────────────────────────────────────────────────────────────
+// Four stages, one card on screen at a time. The rail, the train and the fade
+// are driven by scroll progress on the sticky container below.
+const stages = [
     {
-        title: 'Learn Without Limits',
-        description: 'Start, switch, or advance your career with thousands of courses from expert instructors.',
-        image: 'https://res.cloudinary.com/dhaj9qyjv/image/upload/v1766353652/android-chrome-512x512_hp3dug.png'
+        key: '5-7',
+        age: '٥–٧',
+        course: 'Scratch Jr',
+        text: 'أول لمسة للبرمجة — الطفل يركّب بلوكس ويعمل حكاية متحركة بنفسه.',
+        tags: ['بداية', 'بدون قراءة'],
     },
     {
-        title: 'Master New Skills',
-        description: 'Explore our comprehensive courses in technology, business, and creative arts.',
-        image: 'https://res.cloudinary.com/dhaj9qyjv/image/upload/v1749405033/codeminds/tntax0rxhmtcndvthdtu.jpg'
+        key: '8-10',
+        age: '٨–١٠',
+        course: 'Scratch 3',
+        text: 'ألعاب وقصص تفاعلية — الطفل يبني أول لعبة كاملة ويجربها بنفسه.',
+        tags: ['تأسيس', 'مشروع نهائي'],
     },
     {
-        title: 'Join Our Community',
-        description: 'Learn from expert instructors and connect with fellow students worldwide.',
-        image: 'https://res.cloudinary.com/dhaj9qyjv/image/upload/v1749404648/codeminds/d0r4kyotyiqgn1zruyqs.jpg'
-    }
+        key: '11-13',
+        age: '١١–١٣',
+        course: 'MIT App Inventor',
+        text: 'يعمل تطبيق موبايل حقيقي ويجربه على تليفونه — وده اللي بيحمّس الأطفال.',
+        tags: ['تطبيقات', 'مشروع على الموبايل'],
+    },
+    {
+        key: '14-16',
+        age: '١٤–١٦',
+        course: 'Python / Web',
+        text: 'كود حقيقي بإيده — بايثون أو HTML و CSS، ومشروع كامل في الآخر.',
+        tags: ['كود حقيقي', 'جاهز للي بعده'],
+    },
 ];
+
+// ─── Trust strip ──────────────────────────────────────────────────────────────
+const strip = [
+    { b: '+٥٤٠٠', rest: ' متابع على فيسبوك' },
+    { b: '٧', rest: ' كورسات من سكراتش للبايثون' },
+    { b: '٥', rest: ' طلاب كحد أقصى' },
+    { b: '١٠٠٪', rest: ' أونلاين لايف' },
+];
+
+// ─── Three steps ──────────────────────────────────────────────────────────────
+const steps = [
+    {
+        title: 'كلّمنا على واتساب',
+        text: 'قولنا سن الطفل ومستواه، ونرشحلك الكورس المناسب.',
+        icon: (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l2-4.6A8.4 8.4 0 1 1 21 11.5z" />
+            </svg>
+        ),
+    },
+    {
+        title: 'حصة تجريبية',
+        text: 'الطفل يدخل حصة حقيقية ويشوف طريقة الشرح قبل أي دفع.',
+        icon: (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+            </svg>
+        ),
+    },
+    {
+        title: 'يبدأ المسار',
+        text: 'ميعاد ثابت أسبوعي، ومتابعة تاسكات لحد المشروع النهائي.',
+        icon: (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <path d="M20 6L9 17l-5-5" />
+            </svg>
+        ),
+    },
+];
+
+// ─── Videos ───────────────────────────────────────────────────────────────────
+// Three clips from the Code Minds channel. Nothing autoplays: the parent sees a
+// thumbnail and an Arabic title, and the video only loads on click.
+const videos = [
+    { id: '6BHrCLCnj8A', title: 'مشروع الطالب أحمد عبدالله — كورس Scratch 3' },
+    { id: '3EQdyYmTaP4', title: 'مشروع الآلة الحاسبة — محمد مدحت' },
+    { id: 'lraKW0j1T3c', title: 'شرح الدالة التكرارية Recursion — نور' },
+];
+
 enum notificationStatus { success = "success", error = "error", warning = "warning" }
-
-// ─── Road Map Data ────────────────────────────────────────────────────────────
-const roadmapSteps = [
-    {
-        age: '5–7',
-        label: 'مرحلة الاستكشاف',
-        course: 'Scratch Jr.',
-        icon: '🧩',
-        color: '#00C853',
-        benefits: ['يطور التفكير الإبداعي', 'يتعلم الأوامر البسيطة', 'يفهم مفهوم التسلسل'],
-        description: 'الطفل يبدأ بالألعاب المرئية وتحريك الشخصيات بدون كتابة كود'
-    },
-    {
-        age: '8–10',
-        label: 'مرحلة البناء',
-        course: 'Scratch',
-        icon: '🎮',
-        color: '#00E676',
-        benefits: ['يبني ألعاب بسيطة', 'يفهم الشروط والحلقات', 'يحل المشكلات بمنطق'],
-        description: 'يصنع ألعاب ومشاريع تفاعلية بلغة بصرية احترافية'
-    },
-    {
-        age: '11–13',
-        label: 'مرحلة التطوير',
-        course: 'Python Basics',
-        icon: '🐍',
-        color: '#69F0AE',
-        benefits: ['يكتب أكوادًا حقيقية', 'يفهم المتغيرات والدوال', 'يطور تفكيرًا خوارزميًا'],
-        description: 'الانتقال للغات البرمجة النصية الحقيقية مع مشاريع ممتعة'
-    },
-    {
-        age: '14–16',
-        label: 'مرحلة الاحتراف',
-        course: 'Web / Robotics',
-        icon: '🤖',
-        color: '#64DD17',
-        benefits: ['يبني مواقع ويب', 'يبرمج روبوتات', 'يفهم الذكاء الاصطناعي'],
-        description: 'مشاريع متكاملة تجمع بين البرمجة والهندسة والإبداع'
-    }
-];
-
-// ─── Stats Data ───────────────────────────────────────────────────────────────
-const stats = [
-    { value: '2,500+', label: 'طالب نشط', icon: '👨‍🎓' },
-    { value: '40+',    label: 'كورس متخصص', icon: '📚' },
-    { value: '95%',    label: 'نسبة رضا الطلاب', icon: '⭐' },
-    { value: '15+',    label: 'مدرب خبير', icon: '🏆' },
-];
-
-// ─── Testimonials Data ────────────────────────────────────────────────────────
-const testimonials = [
-    {
-        name: 'أحمد محمد',
-        role: 'ولي أمر – طفل 9 سنوات',
-        text: 'ابني بدأ بـ Scratch وبعد 3 أشهر بيبني ألعاب وبيشرحها لأصحابه. التغيير كان مذهل!',
-        avatar: 'أ'
-    },
-    {
-        name: 'سارة علي',
-        role: 'طالبة – 14 سنة',
-        text: 'تعلمت Python من هنا وعملت أول موقع ويب. المدرسين بيشرحوا بأسلوب سهل جداً.',
-        avatar: 'س'
-    },
-    {
-        name: 'محمود حسن',
-        role: 'ولي أمر – طفلة 7 سنوات',
-        text: 'بنتي كانت خايفة من الكمبيوتر، دلوقتي بتلعب وبتبرمج في نفس الوقت. رائع!',
-        avatar: 'م'
-    }
-];
-
-// ─── Programming Benefits ─────────────────────────────────────────────────────
-const benefits = [
-    { icon: '🧠', title: 'التفكير المنطقي', desc: 'البرمجة تعلم الطفل تحليل المشكلة وإيجاد حل خطوة بخطوة' },
-    { icon: '🎯', title: 'حل المشكلات', desc: 'تطوير مهارة التعامل مع الأخطاء والتفكير الإبداعي' },
-    { icon: '🤝', title: 'العمل الجماعي', desc: 'مشاريع مشتركة تنمي مهارات التواصل والتعاون' },
-    { icon: '💡', title: 'الإبداع والابتكار', desc: 'تحويل الأفكار إلى منتجات حقيقية من البداية' },
-    { icon: '📈', title: 'مهارات المستقبل', desc: 'أكثر من 65% من وظائف المستقبل ستحتاج مهارات تقنية' },
-    { icon: '🎮', title: 'التعلم بالمتعة', desc: 'ألعاب وتحديات تجعل التعلم ممتعاً وغير مملّ' },
-];
-
-// ─── Counter Hook ─────────────────────────────────────────────────────────────
-function useCountUp(target: string, isVisible: boolean) {
-    const [display, setDisplay] = useState('0');
-    useEffect(() => {
-        if (!isVisible) return;
-        const numeric = parseInt(target.replace(/\D/g, ''));
-        const suffix = target.replace(/[\d,]/g, '');
-        let start = 0;
-        const step = Math.ceil(numeric / 60);
-        const timer = setInterval(() => {
-            start += step;
-            if (start >= numeric) { setDisplay(target); clearInterval(timer); }
-            else setDisplay(start + suffix);
-        }, 30);
-        return () => clearInterval(timer);
-    }, [isVisible, target]);
-    return display;
-}
 
 export default function HomePage() {
     const [notifi, setNotifi] = useState({ text: '', status: notificationStatus.success, k: Date.now() });
-    const [searchQuery, setSearchQuery] = useState('');
-    const [activeRoadmap, setActiveRoadmap] = useState(0);
-    const [email, setEmail] = useState('');
-    const [subscribed, setSubscribed] = useState(false);
-    const [statsVisible, setStatsVisible] = useState(false);
-    const statsRef = useRef<HTMLElement>(null);
-
-    const showNotification = (message: string, status: notificationStatus) => {
-        setNotifi({ text: message, status, k: Date.now() });
-    };
+    const [hasCourses, setHasCourses] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const trackRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         sendIpApi("home");
     }, []);
 
-    // Intersection Observer for stats counter
+    // The courses section shows its own Arabic empty state while the list is empty.
     useEffect(() => {
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) setStatsVisible(true);
-        }, { threshold: 0.3 });
-        if (statsRef.current) observer.observe(statsRef.current);
-        return () => observer.disconnect();
+        let cancelled = false;
+        getCourses()
+            .then((result) => {
+                if (cancelled || result instanceof Error) return;
+                const list = Array.isArray(result?.data) ? result.data : [];
+                setHasCourses(list.length > 0);
+            })
+            .catch(() => { /* the courses section already shows the empty state */ });
+        return () => { cancelled = true; };
     }, []);
 
-    const handleSearch = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (searchQuery.trim()) {
-            window.location.href = `/courses?search=${encodeURIComponent(searchQuery)}`;
-        }
-    };
+    // Scroll progress for the journey. Skipped entirely for reduced motion,
+    // where the CSS shows the four stages stacked instead.
+    useEffect(() => {
+        const el = trackRef.current;
+        if (!el) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const handleNewsletter = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (email.trim()) {
-            setSubscribed(true);
-            showNotification('تم الاشتراك بنجاح! 🎉', notificationStatus.success);
-        }
-    };
+        let frame = 0;
+        const measure = () => {
+            frame = 0;
+            const rect = el.getBoundingClientRect();
+            const span = rect.height - window.innerHeight;
+            const value = span > 0 ? (-rect.top) / span : 0;
+            setProgress(Math.min(1, Math.max(0, value)));
+        };
+        const onScroll = () => {
+            if (frame) return;
+            frame = requestAnimationFrame(measure);
+        };
 
-    const videoIdAhmed = "6BHrCLCnj8A";
-    const videoIdNour = "lraKW0j1T3c";
-    const roadmapId = "GwMWcLz78rM";
-    const mohamedMedhatCalcId = "3EQdyYmTaP4";
+        measure();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        return () => {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+            if (frame) cancelAnimationFrame(frame);
+        };
+    }, []);
+
+    // Which stage is on screen, and how far it is through its own fade.
+    const scaled = Math.min(progress * stages.length, stages.length - 0.0001);
+    const activeStage = Math.min(stages.length - 1, Math.floor(scaled));
+    const localProgress = scaled - Math.floor(scaled);
+
+    const cardOpacity = (index: number) => {
+        if (index !== activeStage) return 0;
+        if (localProgress < 0.18) return localProgress / 0.18;
+        if (localProgress > 0.84) return Math.max(0, (1 - localProgress) / 0.16);
+        return 1;
+    };
 
     return (
-        <div className={styles.container}>
+        <div className={`${styles.container} cm-theme`}>
             <Navbar />
-            <Slider slides={sliderSlides} />
 
-            {/* ── Hero Section ───────────────────────────────────────── */}
+            {/* ── Hero ──────────────────────────────────────────────── */}
             <section className={styles.hero}>
-                <div className={styles.heroContent}>
-                    <h1 className={styles.heroTitle}>تعلّم بلا حدود</h1>
-                    <p className={styles.heroSubtitle}>
-                        ابدأ رحلتك في البرمجة مع آلاف الكورسات من مدربين خبراء —
-                        مصممة خصيصاً لتناسب كل الأعمار
-                    </p>
-
-                    {/* Search Bar */}
-                    <form onSubmit={handleSearch} className={styles.searchBar}>
-                        <input
-                            type="text"
-                            placeholder="ابحث عن كورس..."
-                            value={searchQuery}
-                            onChange={e => setSearchQuery(e.target.value)}
-                            className={styles.searchInput}
-                        />
-                        <button type="submit" className={styles.searchBtn}>
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
-                            </svg>
-                            بحث
-                        </button>
-                    </form>
-
-                    <Link href="/courses" className={styles.ctaButton}>
-                        <span className={styles.ctaText}>استكشف الكورسات</span>
-                        <svg className={styles.ctaIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                    </Link>
-                </div>
-            </section>
-
-            {/* ── Stats Section ──────────────────────────────────────── 
-                        <section className={styles.statsSection} ref={statsRef}>
-                {stats.map((stat, i) => (
-                    <StatCard key={i} stat={stat} isVisible={statsVisible} />
-                ))}
-            </section>
-            
-            */}
-
-
-            {/* ── Road Map Section ───────────────────────────────────── */}
-            <section className={styles.roadmapSection}>
-                <div className={styles.sectionHeader}>
-                    <span className={styles.sectionBadge}>خارطة الطريق</span>
-                    <h2>رحلة طفلك في البرمجة</h2>
-                    <p>كورسات مصممة لكل مرحلة عمرية — من الاستكشاف حتى الاحتراف</p>
-                </div>
-
-                {/* Timeline */}
-                <div className={styles.roadmapTimeline}>
-                    {roadmapSteps.map((step, i) => (
-                        <div
-                            key={i}
-                            className={`${styles.roadmapStep} ${activeRoadmap === i ? styles.roadmapStepActive : ''}`}
-                            onClick={() => setActiveRoadmap(i)}
-                            style={{ '--step-color': step.color } as React.CSSProperties}
-                        >
-                            <div className={styles.stepDot}>
-                                <span className={styles.stepIcon}>{step.icon}</span>
-                            </div>
-                            {i < roadmapSteps.length - 1 && <div className={styles.stepLine} />}
-                            <div className={styles.stepLabel}>
-                                <span className={styles.stepAge}>{step.age} سنة</span>
-                                <span className={styles.stepName}>{step.label}</span>
-                            </div>
+                <div className={styles.wrap}>
+                    <div className={styles.heroText}>
+                        <span className={styles.pill}>أكاديمية برمجة للأطفال — أونلاين لايف</span>
+                        <h1 className={styles.title}>
+                            مسار واضح لابنك<br />
+                            من <span className={styles.titleAccent}>٥ لـ ١٦ سنة</span>
+                        </h1>
+                        <p className={styles.sub}>
+                            مش كورس وخلاص. مسار كامل: كل سن ليه الكورس المناسب، والطفل بيتنقل من مستوى
+                            للتاني لحد ما يكتب كود بنفسه.
+                        </p>
+                        <div className={styles.cta}>
+                            <a href="#journey" className={styles.btnPrimary}>شوف مسار ابنك</a>
+                            <a href={WHATSAPP_TRIAL_URL} target="_blank" rel="noopener noreferrer" className={styles.btnGhost}>
+                                احجز حصة تجريبية
+                            </a>
                         </div>
+                        <div className={styles.chips}>
+                            <span className={styles.chip}>✓ حصص لايف أونلاين</span>
+                            <span className={styles.chip}>✓ ٥ طلاب كحد أقصى</span>
+                            <span className={styles.chip}>✓ شهادة لكل مستوى</span>
+                        </div>
+                    </div>
+
+                    <div className={styles.heroArt}>
+                        <div className={styles.codeCard}>
+                            <div><b>print</b>(&quot;أهلاً يا بطل&quot;)</div>
+                            <div><b>for</b> i <b>in</b> range(3):</div>
+                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<b>print</b>(&quot;أنا ببرمج!&quot;)</div>
+                        </div>
+                        <div className={styles.badge}>مشروع الطفل الأول في ٤ حصص</div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Trust strip ───────────────────────────────────────── */}
+            <div className={styles.strip}>
+                <div className={styles.stripInner}>
+                    {strip.map((item) => (
+                        <span key={item.rest} className={styles.stripItem}>
+                            <b>{item.b}</b>{item.rest}
+                        </span>
                     ))}
                 </div>
+            </div>
 
-                {/* Detail Card */}
-                <div className={styles.roadmapDetail} key={activeRoadmap}>
-                    <div className={styles.roadmapDetailLeft}>
-                        <span className={styles.detailIcon}>{roadmapSteps[activeRoadmap].icon}</span>
-                        <h3>{roadmapSteps[activeRoadmap].course}</h3>
-                        <p className={styles.detailAge}>{roadmapSteps[activeRoadmap].age} سنة — {roadmapSteps[activeRoadmap].label}</p>
-                        <p className={styles.detailDesc}>{roadmapSteps[activeRoadmap].description}</p>
-                        <Link href="/courses" className={styles.detailBtn}>ابدأ الآن ←</Link>
-                    </div>
-                    <div className={styles.roadmapDetailRight}>
-                        <h4>ماذا سيتعلم طفلك؟</h4>
-                        <ul className={styles.benefitsList}>
-                            {roadmapSteps[activeRoadmap].benefits.map((b, j) => (
-                                <li key={j} className={styles.benefitItem}>
-                                    <span className={styles.checkIcon}>✓</span> {b}
-                                </li>
-                            ))}
-                        </ul>
+            {/* ── Journey ───────────────────────────────────────────── */}
+            <section className={styles.journey} id="journey">
+                <div className={styles.wrap}>
+                    <div className={styles.head}>
+                        <div className={styles.kicker}>المسار</div>
+                        <h2 className={styles.headH2}>ابنك بيبدأ منين وبيوصل لفين</h2>
+                        <p className={styles.headP}>كل ما تنزل، تشوف السن اللي بعده والكورس اللي هياخده.</p>
                     </div>
                 </div>
-            </section>
 
-            {/* ── Programming Benefits ───────────────────────────────── */}
-            <section className={styles.benefitsSection}>
-                <div className={styles.sectionHeader}>
-                    <span className={styles.sectionBadge}>لماذا البرمجة؟</span>
-                    <h2>فوائد تعليم البرمجة للأطفال</h2>
-                    <p>أكثر من مجرد كود — البرمجة تبني شخصية الطفل وتفتح له أبواباً لا تُعدّ</p>
-                </div>
-                <div className={styles.benefitsGrid}>
-                    {benefits.map((b, i) => (
-                        <div key={i} className={styles.benefitCard} style={{ animationDelay: `${i * 0.1}s` }}>
-                            <span className={styles.benefitIcon}>{b.icon}</span>
-                            <h3>{b.title}</h3>
-                            <p>{b.desc}</p>
-                        </div>
-                    ))}
-                </div>
-            </section>
+                <div className={styles.journeyTrack} ref={trackRef}>
+                    <div className={styles.journeySticky}>
+                        <div className={styles.journeyInner}>
+                            <div className={styles.rail} aria-hidden="true">
+                                <span className={styles.railLine} />
+                                {stages.map((stage, i) => (
+                                    <span
+                                        key={stage.key}
+                                        className={`${styles.node} ${i === activeStage ? styles.nodeOn : ''}`}
+                                        style={{ top: `${(i + 0.5) * (100 / stages.length)}%` }}
+                                    />
+                                ))}
+                                <span className={styles.train} style={{ top: `${progress * 100}%` }}>
+                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="5" y="3" width="14" height="13" rx="4" />
+                                        <circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none" />
+                                        <circle cx="15" cy="9" r="1.3" fill="currentColor" stroke="none" />
+                                        <path d="M8 19l-2 2M16 19l2 2M5 16h14" />
+                                    </svg>
+                                </span>
+                            </div>
 
-            {/* ── Courses Section ────────────────────────────────────── */}
-            <section className={styles.coursesWrapper}>
-                <div className={styles.sectionHeader}>
-                    <span className={styles.sectionBadge}>الكورسات</span>
-                    <h2>اختر الكورس المناسب</h2>
-                </div>
-                <Courses />
-            </section>
-
-            {/* ── YouTube Section ────────────────────────────────────── */}
-            <section className={styles.youtube}>
-                <div className={styles.sectionHeader}>
-                    <span className={styles.sectionBadge}>شاهد وتعلّم</span>
-                    <h2>نموذج من محتوانا</h2>
-                </div>
-
-                <div className={styles.videoGrid}>
-                    <div className={styles.videoWrapper}>
-                        <iframe
-                            src={`https://www.youtube.com/embed/${videoIdAhmed}?autoplay=1&mute=1`}
-                            title="YouTube video player"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allowFullScreen
-                        />
-                    </div>
-
-                    <div className={styles.videoWrapper}>
-                        <iframe
-                            src={`https://www.youtube.com/embed/${mohamedMedhatCalcId}?autoplay=1&mute=1`}
-                            title="YouTube video player"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allowFullScreen
-                        />
-                    </div>
-
-                    <div className={styles.videoWrapper}>
-                        <iframe
-                            src={`https://www.youtube.com/embed/${roadmapId}?autoplay=1&mute=1`}
-                            title="YouTube video player"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allowFullScreen
-                        />
-                    </div>
-
-                    <div className={styles.videoWrapper}>
-                        <iframe
-                            src={`https://www.youtube.com/embed/${videoIdNour}?autoplay=1&mute=1`}
-                            title="YouTube video player"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                            allowFullScreen
-                        />
-                    </div>
-                </div>
-            </section>
-            {/* ── Features Section ───────────────────────────────────── */}
-            <section className={styles.features}>
-                <div className={styles.sectionHeader}>
-                    <span className={styles.sectionBadge}>مميزاتنا</span>
-                    <h2>لماذا تختارنا؟</h2>
-                </div>
-                <div className={styles.featureGrid}>
-                    <div className={styles.featureCard}>
-                        <div className={styles.featureIconWrap}>🎓</div>
-                        <h3>مدربون خبراء</h3>
-                        <p>تعلم من متخصصين بخبرة سنوات في تعليم الأطفال البرمجة</p>
-                    </div>
-                    <div className={styles.featureCard}>
-                        <div className={styles.featureIconWrap}>⏱️</div>
-                        <h3>تعلم مرن</h3>
-                        <p>ادرس في أي وقت وأي مكان بالسرعة التي تناسب طفلك</p>
-                    </div>
-                    <div className={styles.featureCard}>
-                        <div className={styles.featureIconWrap}>🎯</div>
-                        <h3>تعلم تفاعلي</h3>
-                        <p>محتوى تفاعلي وتحديات عملية مع تغذية راجعة فورية</p>
-                    </div>
-                </div>
-            </section>
-
-            {/* ── Testimonials Section ─────────────────────────────────
-            
-
-                        <section className={styles.testimonialsSection}>
-                <div className={styles.sectionHeader}>
-                    <span className={styles.sectionBadge}>آراء الطلاب</span>
-                    <h2>ماذا يقول طلابنا؟</h2>
-                </div>
-                <div className={styles.testimonialsGrid}>
-                    {testimonials.map((t, i) => (
-                        <div key={i} className={styles.testimonialCard}>
-                            <div className={styles.testimonialQuote}>"</div>
-                            <p className={styles.testimonialText}>{t.text}</p>
-                            <div className={styles.testimonialAuthor}>
-                                <div className={styles.testimonialAvatar}>{t.avatar}</div>
-                                <div>
-                                    <strong>{t.name}</strong>
-                                    <span>{t.role}</span>
+                            {stages.map((stage, i) => (
+                                <div
+                                    key={stage.key}
+                                    className={`${styles.stage} ${i === activeStage ? styles.stageOn : ''}`}
+                                    style={{ opacity: cardOpacity(i) }}
+                                    aria-hidden={i !== activeStage}
+                                >
+                                    <div className={styles.stageAge}>
+                                        <div className={styles.stageAgeNum}>{stage.age}</div>
+                                        <div className={styles.stageAgeLabel}>سنة</div>
+                                    </div>
+                                    <article className={styles.stageCard}>
+                                        <span className={styles.cardAge}>{stage.age} سنة</span>
+                                        <h3>{stage.course}</h3>
+                                        <p>{stage.text}</p>
+                                        <div className={styles.stageTags}>
+                                            {stage.tags.map((t) => (
+                                                <span key={t} className={styles.tag}>{t}</span>
+                                            ))}
+                                        </div>
+                                    </article>
                                 </div>
-                            </div>
+                            ))}
                         </div>
-                    ))}
+                        <div className={styles.hint}>كمّل نزول ↓</div>
+                    </div>
                 </div>
             </section>
-            
-            */}
 
-
-            {/* ── Newsletter Section ─────────────────────────────────── */}
-            <section className={styles.newsletterSection}>
-                <div className={styles.newsletterContent}>
-                    <span className={styles.newsletterIcon}>📬</span>
-                    <h2>ابقَ على اطلاع</h2>
-                    <p>اشترك في نشرتنا البريدية واحصل على آخر الكورسات والنصائح لتعليم أطفالك البرمجة</p>
-                    {subscribed ? (
-                        <div className={styles.subscribedMsg}>✅ شكراً! تم اشتراكك بنجاح.</div>
-                    ) : (
-                        <form onSubmit={handleNewsletter} className={styles.newsletterForm}>
-                            <input
-                                type="email"
-                                placeholder="أدخل بريدك الإلكتروني"
-                                value={email}
-                                onChange={e => setEmail(e.target.value)}
-                                required
-                                className={styles.newsletterInput}
-                            />
-                            <button type="submit" className={styles.newsletterBtn}>اشترك الآن</button>
-                        </form>
+            {/* ── Courses ───────────────────────────────────────────── */}
+            <section className={styles.section} id="courses">
+                <div className={styles.wrap}>
+                    <div className={styles.head}>
+                        <div className={styles.kicker}>الكورسات</div>
+                        <h2 className={styles.headH2}>اختر الكورس المناسب</h2>
+                    </div>
+                    <Courses embedded />
+                    {hasCourses && (
+                        <div className={styles.coursesCta}>
+                            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
+                                {WHATSAPP_LABEL}
+                            </a>
+                        </div>
                     )}
                 </div>
             </section>
 
-            {/* ── Final CTA ──────────────────────────────────────────── */}
-            <section className={styles.cta}>
-                <div className={styles.ctaInner}>
-                    <h2>هل أنت مستعد للبدء؟</h2>
-                    <p>انضم لآلاف الطلاب حول العالم وابدأ رحلة التعلم اليوم.</p>
-                    <Link href="/signup" className={styles.ctaButton}>
-                        سجّل الآن مجاناً
-                    </Link>
+            {/* ── Three steps ───────────────────────────────────────── */}
+            <section className={styles.section}>
+                <div className={styles.wrap}>
+                    <div className={styles.head}>
+                        <div className={styles.kicker}>إزاي بيمشي</div>
+                        <h2 className={styles.headH2}>٣ خطوات وابنك يبدأ</h2>
+                    </div>
+                    <div className={styles.grid3}>
+                        {steps.map((step) => (
+                            <div key={step.title} className={styles.card2}>
+                                <div className={styles.icon}>{step.icon}</div>
+                                <h3>{step.title}</h3>
+                                <p>{step.text}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Videos ────────────────────────────────────────────── */}
+            <section className={styles.section}>
+                <div className={styles.wrap}>
+                    <div className={styles.head}>
+                        <div className={styles.kicker}>شاهد وتعلّم</div>
+                        <h2 className={styles.headH2}>مشاريع من طلابنا</h2>
+                    </div>
+                    <div className={styles.videoGrid}>
+                        {videos.map((video) => (
+                            <VideoCard key={video.id} video={video} />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── WhatsApp band ─────────────────────────────────────── */}
+            <section className={styles.section}>
+                <div className={styles.wrap}>
+                    <div className={styles.band}>
+                        <div>
+                            <h2>جاهز تبدأ بابنك؟</h2>
+                            <p>ابعتلنا على واتساب وقولنا سنه، ونرشحلك الكورس المناسب في دقايق.</p>
+                        </div>
+                        <div className={styles.bandActions}>
+                            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
+                                {WHATSAPP_LABEL}
+                            </a>
+                            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className={styles.bandSocial}>
+                                تابعنا على فيسبوك
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -446,14 +352,38 @@ export default function HomePage() {
     );
 }
 
-// ─── Stat Card Component ──────────────────────────────────────────────────────
-function StatCard({ stat, isVisible }: { stat: typeof stats[0]; isVisible: boolean }) {
-    const display = useCountUp(stat.value, isVisible);
+// ─── Video Card ───────────────────────────────────────────────────────────────
+// Thumbnail first, iframe only after the parent clicks. No autoplay on load.
+function VideoCard({ video }: { video: { id: string; title: string } }) {
+    const [playing, setPlaying] = useState(false);
     return (
-        <div className={styles.statCard}>
-            <span className={styles.statIcon}>{stat.icon}</span>
-            <span className={styles.statValue}>{display}</span>
-            <span className={styles.statLabel}>{stat.label}</span>
+        <div className={styles.videoCard}>
+            <div className={styles.videoFrame}>
+                {playing ? (
+                    <iframe
+                        src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
+                        title={video.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                    />
+                ) : (
+                    <button
+                        type="button"
+                        className={styles.videoThumb}
+                        onClick={() => setPlaying(true)}
+                        aria-label={`تشغيل الفيديو: ${video.title}`}
+                    >
+                        <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} loading="lazy" />
+                        <span className={styles.playBtn} aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                        </span>
+                    </button>
+                )}
+            </div>
+            <p className={styles.videoTitle}>{video.title}</p>
         </div>
     );
 }

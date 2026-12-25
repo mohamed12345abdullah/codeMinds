@@ -147,7 +147,10 @@ catch(error){
 
 const verifyTokenApi = async () => {
     try{
-    const response = await fetch(`${baseUrl}/verifyToken`,{
+    // المسار الصح /api/auth/verifyToken. اللي كان مكتوب بيطلع
+    // https://...//verifyToken (شرطتين ورا بعض ومن غير /api/auth) ويرجع 404،
+    // فالتوكن مكان بيتأكد في أي صفحة بتنده الدالة دي.
+    const response = await fetch(`${baseUrl}api/auth/verifyToken`,{
         method: "GET",
         headers: {
             "Content-type": "application/json",

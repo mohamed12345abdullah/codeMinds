@@ -1,7 +1,16 @@
 .courses {
     min-height: 100vh;
     background-color: var(--background);
-    padding-top: 80px;
+    /* clears the fixed navbar so the page title is not tucked under it */
+    padding-top: 110px;
+    direction: rtl;
+}
+
+/* Inside the homepage the section is already inside its own wrapper, so it must
+   not reserve a full screen height or repeat the page padding. */
+.embedded {
+    min-height: 0;
+    padding-top: 0;
 }
 
 .container {
@@ -92,18 +101,20 @@
 }
 
 .coursePrice {
-    
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 2rem 2rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1.25rem 2rem 2rem;
     border-top: 1px solid var(--border);
- 
 }
 
 
 .price {
-    font-size: 1.5rem;
+    flex: 1 1 160px;
+    line-height: 1.5;
+    font-size: 1.1rem;
     color: var(--primary);
     font-weight: 600;
     background-color: var(--card-bg);
@@ -160,6 +171,60 @@
 
 .enrollButton:hover {
     background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+/* Empty state: the public API answers 401, so visitors see this instead of a
+   blank section. Same block is used while the list errors. */
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: center;
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    padding: 3rem 2rem;
+    background: var(--card-bg);
+    border: 1px dashed rgba(0, 200, 83, 0.4);
+    border-radius: 16px;
+}
+
+.emptyIcon {
+    font-size: 2.5rem;
+    line-height: 1;
+}
+
+.emptyState h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.emptyState p {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.emptyButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    padding: 0.9rem 1.9rem;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.emptyButton:hover {
     transform: translateY(-2px);
 }
 
