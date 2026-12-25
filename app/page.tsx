@@ -87,10 +87,11 @@ const steps = [
 
 // ─── Videos ───────────────────────────────────────────────────────────────────
 // Three clips from the Code Minds channel. Nothing autoplays: the parent sees a
-// thumbnail and an Arabic title, and the video only loads on click.
+// thumbnail and an Arabic title, and the video only loads on click. Captions are
+// first names only: this page is public and the students are children.
 const videos = [
-    { id: '6BHrCLCnj8A', title: 'مشروع الطالب أحمد عبدالله — كورس Scratch 3' },
-    { id: '3EQdyYmTaP4', title: 'مشروع الآلة الحاسبة — محمد مدحت' },
+    { id: '6BHrCLCnj8A', title: 'مشروع الطالب أحمد — كورس Scratch 3' },
+    { id: '3EQdyYmTaP4', title: 'مشروع الآلة الحاسبة — محمد' },
     { id: 'lraKW0j1T3c', title: 'شرح الدالة التكرارية Recursion — نور' },
 ];
 
@@ -149,17 +150,15 @@ export default function HomePage() {
         };
     }, []);
 
-    // Which stage is on screen, and how far it is through its own fade.
+    // Which stage is on screen. Exactly one card is visible at every progress
+    // value: the active card is fully opaque, every other card is hidden. The
+    // old version faded each card in over the first 18% of its stage and out
+    // over the last 16%, which left the panel blank on arrival and blank again
+    // at every handover.
     const scaled = Math.min(progress * stages.length, stages.length - 0.0001);
     const activeStage = Math.min(stages.length - 1, Math.floor(scaled));
-    const localProgress = scaled - Math.floor(scaled);
 
-    const cardOpacity = (index: number) => {
-        if (index !== activeStage) return 0;
-        if (localProgress < 0.18) return localProgress / 0.18;
-        if (localProgress > 0.84) return Math.max(0, (1 - localProgress) / 0.16);
-        return 1;
-    };
+    const cardOpacity = (index: number) => (index === activeStage ? 1 : 0);
 
     return (
         <div className={`${styles.container} cm-theme`}>
@@ -292,6 +291,21 @@ export default function HomePage() {
                 </div>
             </section>
 
+            {/* ── Videos ────────────────────────────────────────────── */}
+            <section className={styles.section}>
+                <div className={styles.wrap}>
+                    <div className={styles.head}>
+                        <div className={styles.kicker}>شاهد وتعلّم</div>
+                        <h2 className={styles.headH2}>مشاريع من طلابنا</h2>
+                    </div>
+                    <div className={styles.videoGrid}>
+                        {videos.map((video) => (
+                            <VideoCard key={video.id} video={video} />
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             {/* ── Three steps ───────────────────────────────────────── */}
             <section className={styles.section}>
                 <div className={styles.wrap}>
@@ -306,21 +320,6 @@ export default function HomePage() {
                                 <h3>{step.title}</h3>
                                 <p>{step.text}</p>
                             </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ── Videos ────────────────────────────────────────────── */}
-            <section className={styles.section}>
-                <div className={styles.wrap}>
-                    <div className={styles.head}>
-                        <div className={styles.kicker}>شاهد وتعلّم</div>
-                        <h2 className={styles.headH2}>مشاريع من طلابنا</h2>
-                    </div>
-                    <div className={styles.videoGrid}>
-                        {videos.map((video) => (
-                            <VideoCard key={video.id} video={video} />
                         ))}
                     </div>
                 </div>
@@ -374,7 +373,7 @@ function VideoCard({ video }: { video: { id: string; title: string } }) {
                         onClick={() => setPlaying(true)}
                         aria-label={`تشغيل الفيديو: ${video.title}`}
                     >
-                        <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} loading="lazy" />
+                        <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} />
                         <span className={styles.playBtn} aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                                 <path d="M8 5v14l11-7z" />

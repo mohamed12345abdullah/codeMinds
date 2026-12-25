@@ -50,7 +50,11 @@
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  /* clip, not hidden. overflow-x:hidden on html/body makes the document a
+     scroll container, and position:sticky stops working inside it - which is
+     why the journey panel slid away instead of sticking. clip still hides any
+     horizontal overflow but leaves sticky alone. */
+  overflow-x: clip;
 }
 
 body {
@@ -114,12 +118,14 @@ input:focus, textarea:focus, select:focus {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  /* neutral grey instead of brand green: the green thumb read as a stripe
+     stuck to the right edge of every page */
+  background: rgba(140, 148, 143, 0.55);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-dark);
+  background: rgba(140, 148, 143, 0.85);
 }
 
 /* Animations */

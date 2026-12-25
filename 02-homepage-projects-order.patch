@@ -1,0 +1,92 @@
+From b10cd4f231af7570e4a1738d6de562048c901a70 Mon Sep 17 00:00:00 2001
+From: CodeMinds site fixes <fixes@codeminds.local>
+Date: Fri, 25 Dec 2026 17:09:01 +0200
+Subject: [PATCH 2/2] home: projects above the steps, first-name captions,
+ eager thumbnails
+
+Section order is now hero, journey, courses, projects, steps, CTA.
+
+The student captions carried family names; the page is public and the
+students are children, so the captions show the first name only.
+
+The project thumbnails were lazy-loaded, so the black frame background was
+what a visitor saw until the image arrived. They load with the page now.
+---
+ app/page.tsx | 39 ++++++++++++++++++++-------------------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
+
+diff --git a/app/page.tsx b/app/page.tsx
+index 318c893..8d9bd29 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -87,10 +87,11 @@ const steps = [
+ 
+ // ─── Videos ───────────────────────────────────────────────────────────────────
+ // Three clips from the Code Minds channel. Nothing autoplays: the parent sees a
+-// thumbnail and an Arabic title, and the video only loads on click.
++// thumbnail and an Arabic title, and the video only loads on click. Captions are
++// first names only: this page is public and the students are children.
+ const videos = [
+-    { id: '6BHrCLCnj8A', title: 'مشروع الطالب أحمد عبدالله — كورس Scratch 3' },
+-    { id: '3EQdyYmTaP4', title: 'مشروع الآلة الحاسبة — محمد مدحت' },
++    { id: '6BHrCLCnj8A', title: 'مشروع الطالب أحمد — كورس Scratch 3' },
++    { id: '3EQdyYmTaP4', title: 'مشروع الآلة الحاسبة — محمد' },
+     { id: 'lraKW0j1T3c', title: 'شرح الدالة التكرارية Recursion — نور' },
+ ];
+ 
+@@ -292,6 +293,21 @@ export default function HomePage() {
+                 </div>
+             </section>
+ 
++            {/* ── Videos ────────────────────────────────────────────── */}
++            <section className={styles.section}>
++                <div className={styles.wrap}>
++                    <div className={styles.head}>
++                        <div className={styles.kicker}>شاهد وتعلّم</div>
++                        <h2 className={styles.headH2}>مشاريع من طلابنا</h2>
++                    </div>
++                    <div className={styles.videoGrid}>
++                        {videos.map((video) => (
++                            <VideoCard key={video.id} video={video} />
++                        ))}
++                    </div>
++                </div>
++            </section>
++
+             {/* ── Three steps ───────────────────────────────────────── */}
+             <section className={styles.section}>
+                 <div className={styles.wrap}>
+@@ -311,21 +327,6 @@ export default function HomePage() {
+                 </div>
+             </section>
+ 
+-            {/* ── Videos ────────────────────────────────────────────── */}
+-            <section className={styles.section}>
+-                <div className={styles.wrap}>
+-                    <div className={styles.head}>
+-                        <div className={styles.kicker}>شاهد وتعلّم</div>
+-                        <h2 className={styles.headH2}>مشاريع من طلابنا</h2>
+-                    </div>
+-                    <div className={styles.videoGrid}>
+-                        {videos.map((video) => (
+-                            <VideoCard key={video.id} video={video} />
+-                        ))}
+-                    </div>
+-                </div>
+-            </section>
+-
+             {/* ── WhatsApp band ─────────────────────────────────────── */}
+             <section className={styles.section}>
+                 <div className={styles.wrap}>
+@@ -374,7 +375,7 @@ function VideoCard({ video }: { video: { id: string; title: string } }) {
+                         onClick={() => setPlaying(true)}
+                         aria-label={`تشغيل الفيديو: ${video.title}`}
+                     >
+-                        <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} loading="lazy" />
++                        <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} />
+                         <span className={styles.playBtn} aria-hidden="true">
+                             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                 <path d="M8 5v14l11-7z" />
+-- 
+2.34.1
+

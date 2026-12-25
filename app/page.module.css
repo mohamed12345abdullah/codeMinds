@@ -248,7 +248,10 @@
 
 .journeyTrack {
     position: relative;
-    height: 400vh;
+    /* was 400vh: 300vh of extra scroll for four cards. 260vh still gives each
+       stage its own scroll window (160vh of pinned travel / 4) without the
+       long empty stretch. */
+    height: 260vh;
 }
 
 .journeySticky {
@@ -663,6 +666,11 @@
 
     .stage {
         grid-template-columns: 1fr;
+        /* .stage is absolutely positioned inside .journeyInner, so inset:0
+           spans its padding box and the 20px side padding is ignored. Without
+           this the card sat flush against the left edge and its rounded corner
+           was cut. 74px on the right stays as the rail/train gutter. */
+        padding-left: 20px;
         padding-right: 74px;
     }
 

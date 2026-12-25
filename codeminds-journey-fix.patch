@@ -1,0 +1,90 @@
+diff --git a/app/globals.css b/app/globals.css
+index 776ae42..d0bd409 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -50,7 +50,11 @@
+ html,
+ body {
+   max-width: 100vw;
+-  overflow-x: hidden;
++  /* clip, not hidden. overflow-x:hidden on html/body makes the document a
++     scroll container, and position:sticky stops working inside it - which is
++     why the journey panel slid away instead of sticking. clip still hides any
++     horizontal overflow but leaves sticky alone. */
++  overflow-x: clip;
+ }
+ 
+ body {
+@@ -114,12 +118,14 @@ input:focus, textarea:focus, select:focus {
+ }
+ 
+ ::-webkit-scrollbar-thumb {
+-  background: var(--primary);
++  /* neutral grey instead of brand green: the green thumb read as a stripe
++     stuck to the right edge of every page */
++  background: rgba(140, 148, 143, 0.55);
+   border-radius: 4px;
+ }
+ 
+ ::-webkit-scrollbar-thumb:hover {
+-  background: var(--primary-dark);
++  background: rgba(140, 148, 143, 0.85);
+ }
+ 
+ /* Animations */
+diff --git a/app/page.module.css b/app/page.module.css
+index d672be9..c85cc38 100644
+--- a/app/page.module.css
++++ b/app/page.module.css
+@@ -248,7 +248,10 @@
+ 
+ .journeyTrack {
+     position: relative;
+-    height: 400vh;
++    /* was 400vh: 300vh of extra scroll for four cards. 260vh still gives each
++       stage its own scroll window (160vh of pinned travel / 4) without the
++       long empty stretch. */
++    height: 260vh;
+ }
+ 
+ .journeySticky {
+@@ -663,6 +666,11 @@
+ 
+     .stage {
+         grid-template-columns: 1fr;
++        /* .stage is absolutely positioned inside .journeyInner, so inset:0
++           spans its padding box and the 20px side padding is ignored. Without
++           this the card sat flush against the left edge and its rounded corner
++           was cut. 74px on the right stays as the rail/train gutter. */
++        padding-left: 20px;
+         padding-right: 74px;
+     }
+ 
+diff --git a/app/page.tsx b/app/page.tsx
+index 318c893..f55dc52 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -149,17 +149,15 @@ export default function HomePage() {
+         };
+     }, []);
+ 
+-    // Which stage is on screen, and how far it is through its own fade.
++    // Which stage is on screen. Exactly one card is visible at every progress
++    // value: the active card is fully opaque, every other card is hidden. The
++    // old version faded each card in over the first 18% of its stage and out
++    // over the last 16%, which left the panel blank on arrival and blank again
++    // at every handover.
+     const scaled = Math.min(progress * stages.length, stages.length - 0.0001);
+     const activeStage = Math.min(stages.length - 1, Math.floor(scaled));
+-    const localProgress = scaled - Math.floor(scaled);
+ 
+-    const cardOpacity = (index: number) => {
+-        if (index !== activeStage) return 0;
+-        if (localProgress < 0.18) return localProgress / 0.18;
+-        if (localProgress > 0.84) return Math.max(0, (1 - localProgress) / 0.16);
+-        return 1;
+-    };
++    const cardOpacity = (index: number) => (index === activeStage ? 1 : 0);
+ 
+     return (
+         <div className={`${styles.container} cm-theme`}>

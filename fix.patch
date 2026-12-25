@@ -1,0 +1,3375 @@
+diff --git a/app/components/Footer.module.css b/app/components/Footer.module.css
+index 5bb3e8c..f0f5cab 100644
+--- a/app/components/Footer.module.css
++++ b/app/components/Footer.module.css
+@@ -1,106 +1,86 @@
+ .footer {
+-    background-color: var(--nav-bg);
+-    color: var(--nav-text);
+-    padding: 4rem 2rem 2rem;
+-    margin-top: auto;
++    background: var(--cm-g900);
++    color: var(--cm-on-brand-soft);
++    padding: 44px 0 24px;
++    direction: rtl;
+ }
+ 
+-.footerContent {
+-    max-width: 1200px;
++.inner {
++    max-width: 1180px;
+     margin: 0 auto;
+-    display: grid;
+-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+-    gap: 2rem;
+-}
+-
+-.footerSection {
+-    padding: 1rem;
+-}
+-
+-.footerSection h3 {
+-    color: var(--nav-text);
+-    font-size: 1.25rem;
+-    margin-bottom: 1rem;
+-    font-weight: 600;
++    padding: 0 28px;
++    display: flex;
++    justify-content: space-between;
++    gap: 28px;
++    flex-wrap: wrap;
++    font-size: 14px;
+ }
+ 
+-.footerSection ul {
+-    list-style: none;
+-    padding: 0;
+-    margin: 0;
++.brand {
++    display: flex;
++    align-items: center;
++    gap: 12px;
++    max-width: 340px;
+ }
+ 
+-.footerSection ul li {
+-    margin-bottom: 0.5rem;
++.mark {
++    width: 40px;
++    height: 40px;
++    border-radius: 11px;
++    background: #fff;
++    object-fit: contain;
++    flex-shrink: 0;
+ }
+ 
+-.footerSection a {
+-    color: var(--nav-text);
+-    text-decoration: none;
+-    opacity: 0.8;
+-    transition: opacity 0.3s ease;
++.name {
++    color: #fff;
++    font-weight: 800;
++    font-size: 16px;
++    margin-bottom: 4px;
+ }
+ 
+-.footerSection a:hover {
+-    opacity: 1;
++.tagline {
++    margin: 0;
++    line-height: 1.7;
+ }
+ 
+-.socialLinks {
++.links,
++.contact {
+     display: flex;
+-    gap: 1rem;
++    flex-direction: column;
++    gap: 10px;
+ }
+ 
+-.socialIcon {
+-    width: 32px;
+-    height: 32px;
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    border-radius: 50%;
+-    background-color: rgba(255, 255, 255, 0.1);
+-    transition: all 0.3s ease;
++.links a,
++.contact a,
++.phone {
++    color: var(--cm-on-brand-soft);
++    text-decoration: none;
++    transition: color 0.2s ease;
+ }
+ 
+-.socialIcon:hover {
+-    background-color: var(--primary);
+-    transform: translateY(-2px);
++.links a:hover,
++.contact a:hover {
++    color: #fff;
+ }
+ 
+-.footerBottom {
+-    margin-top: 4rem;
+-    padding-top: 2rem;
+-    border-top: 1px solid rgba(255, 255, 255, 0.1);
++.bottom {
++    max-width: 1180px;
++    margin: 28px auto 0;
++    padding: 18px 28px 0;
++    border-top: 1px solid rgba(255, 255, 255, 0.12);
+     text-align: center;
+-    color: rgba(255, 255, 255, 0.6);
++    font-size: 13px;
+ }
+ 
+-/* Responsive Design */
+-@media (max-width: 768px) {
+-    .footerContent {
+-        grid-template-columns: 1fr;
+-        text-align: center;
+-    }
+-
+-    .footerSection {
+-        padding: 1rem 0;
++@media (max-width: 700px) {
++    .inner {
++        flex-direction: column;
++        gap: 22px;
++        padding: 0 20px;
+     }
+ 
+-    .socialLinks {
+-        justify-content: center;
+-    }
+-}
+-
+-@media (max-width: 480px) {
+     .footer {
+-        padding: 3rem 1rem 1rem;
+-    }
+-
+-    .footerSection h3 {
+-        font-size: 1.1rem;
+-    }
+-
+-    .socialIcon {
+-        width: 28px;
+-        height: 28px;
++        padding-top: 34px;
+     }
+ }
+diff --git a/app/components/Footer.tsx b/app/components/Footer.tsx
+index cc5c51f..7a906a9 100644
+--- a/app/components/Footer.tsx
++++ b/app/components/Footer.tsx
+@@ -1,37 +1,38 @@
+ 'use client';
+ import styles from './Footer.module.css';
+ import Link from 'next/link';
++import { BRAND_NAME, FACEBOOK_URL, LOGO_URL, WHATSAPP_LABEL, WHATSAPP_URL } from '../lib/site';
+ 
+ export default function Footer() {
+     return (
+         <footer className={styles.footer}>
+-            <div className={styles.footerContent}>
+-                <div className={styles.footerSection}>
+-                    <h3>About Us</h3>
+-                    <p>Learn without limits with our comprehensive courses and expert instructors.</p>
++            <div className={styles.inner}>
++                <div className={styles.brand}>
++                    <img src={LOGO_URL} alt={BRAND_NAME} className={styles.mark} width={40} height={40} />
++                    <div>
++                        <div className={styles.name}>{BRAND_NAME}</div>
++                        <p className={styles.tagline}>أكاديمية برمجة للأطفال أونلاين — من ٥ لـ ١٦ سنة.</p>
++                    </div>
+                 </div>
+-                
+-                <div className={styles.footerSection}>
+-                    <h3>Quick Links</h3>
+-                    <ul>
+-                        <li><Link href="/courses">Courses</Link></li>
+-                        <li><Link href="/about">About Us</Link></li>
+-                        <li><Link href="/contact">Contact</Link></li>
+-                        <li><Link href="/terms">Terms & Conditions</Link></li>
+-                    </ul>
++
++                <div className={styles.links}>
++                    <Link href="/courses">الكورسات</Link>
++                    <Link href="/about">عننا</Link>
++                    <Link href="/contact">اتصل بنا</Link>
++                    <Link href="/terms">الشروط والأحكام</Link>
+                 </div>
+ 
+-                <div className={styles.footerSection}>
+-                    <h3>Contact Us</h3>
+-                    <ul>
+-                        <li>Email: codeminds1124@gmail.com</li>
+-                        <li>Phone: 01125713724</li>
+-                        <li>WhatsApp: <a href="https://wa.me/201125713724" target="_blank" style={{textDecoration: 'none'}} title="Chat on WhatsApp" rel="noopener noreferrer">Chat on WhatsApp</a></li>
+-                    </ul>
++                <div className={styles.contact}>
++                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">{WHATSAPP_LABEL}</a>
++                    <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">صفحتنا على فيسبوك</a>
++                    <span className={styles.phone}>تليفون: 01125713724</span>
+                 </div>
+             </div>
+-            <div className={styles.footerBottom}>
+-                <p>&copy; {new Date().getFullYear()} Code Minds. All rights reserved.</p>
++
++            <div className={styles.bottom}>
++                <span dir="ltr">&copy; {new Date().getFullYear()} {BRAND_NAME}</span>
++                {' — '}
++                جميع الحقوق محفوظة.
+             </div>
+         </footer>
+     );
+diff --git a/app/components/Navbar.module.css b/app/components/Navbar.module.css
+index cd0d3a4..aa10a9f 100644
+--- a/app/components/Navbar.module.css
++++ b/app/components/Navbar.module.css
+@@ -1,226 +1,234 @@
+-.navbar {
+-    background-color: rgba(255, 255, 255, 0.1);
+-    padding: 1rem 0;
+-    position: fixed;
++.header {
++    position: sticky;
+     top: 0;
+-    left: 0;
+-    right: 0;
+     z-index: 1000;
+-    box-shadow: 0 2px 4px var(--card-shadow);
+-    width: 100%;
++    background: var(--nav-bg);
+     backdrop-filter: blur(10px);
+     border-bottom: 1px solid var(--border);
+ }
+ 
+-.navContainer {
+-    max-width: 1200px;
++.inner {
++    max-width: 1180px;
+     margin: 0 auto;
+-    padding: 0 1.5rem;
++    padding: 0 28px;
++    height: 74px;
+     display: flex;
+-    justify-content: space-between;
+     align-items: center;
++    gap: 24px;
+ }
+ 
+ .logo {
+-    color: var(--primary);
+-    font-size: 1.5rem;
+-    font-weight: 700;
+-    text-decoration: none;
+     display: flex;
+     align-items: center;
+-    gap: 0.5rem;
+-    transition: color 0.3s ease;
++    gap: 10px;
++    font-weight: 800;
++    font-size: 20px;
++    color: var(--nav-text);
++    text-decoration: none;
++    flex: 0 0 auto;
++}
++
++.mark {
++    width: 38px;
++    height: 38px;
++    border-radius: 11px;
++    background: #fff;
++    object-fit: contain;
++    flex-shrink: 0;
+ }
+ 
+-.logo:hover {
+-    color: var(--primary-dark);
++.logoText {
++    letter-spacing: 0.01em;
+ }
+ 
+-.navLinks {
++.links {
+     display: flex;
+     align-items: center;
+-    gap: 2rem;
++    gap: 22px;
++    font-size: 15px;
++    font-weight: 600;
+ }
+ 
+-.navLink {
+-    color: var(--nav-text);
++.link {
++    color: var(--text-light);
+     text-decoration: none;
+-    font-weight: 500;
+-    transition: all 0.3s ease;
+-    opacity: 0.8;
+-    position: relative;
++    transition: color 0.2s ease;
+ }
+ 
+-.navLink::after {
+-    content: '';
+-    position: absolute;
+-    bottom: -4px;
+-    left: 0;
+-    width: 0;
+-    height: 2px;
+-    background-color: var(--primary);
+-    transition: width 0.3s ease;
+-}
+-
+-.navLink:hover {
+-    opacity: 1;
++.link:hover {
+     color: var(--primary);
+ }
+ 
+-.navLink:hover::after {
+-    width: 100%;
++.spacer {
++    flex: 1;
+ }
+ 
+-.themeToggle {
+-    background: none;
+-    border: none;
+-    color: var(--nav-text);
+-    cursor: pointer;
+-    padding: 0.5rem;
+-    border-radius: 8px;
++.actions {
+     display: flex;
+     align-items: center;
+-    justify-content: center;
+-    transition: all 0.3s ease;
+-    opacity: 0.8;
+-}
+-
+-.themeToggle:hover {
+-    opacity: 1;
+-    background-color: var(--hover-bg);
+-    color: var(--primary);
++    gap: 10px;
+ }
+ 
+-.authButtons {
+-    display: flex;
+-    gap: 1rem;
+-    margin-left: 2rem;
+-}
+-
+-.loginButton,
+-.signupButton {
+-    padding: 0.75rem 1.5rem;
+-    border-radius: 8px;
++.ghost,
++.primary {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    gap: 8px;
++    border-radius: 12px;
++    padding: 11px 18px;
++    font-weight: 700;
++    font-size: 14.5px;
+     text-decoration: none;
+-    font-weight: 600;
+-    transition: all 0.3s ease;
++    white-space: nowrap;
++    transition: all 0.2s ease;
+ }
+ 
+-.loginButton {
++.ghost {
++    border: 1px solid var(--border);
++    background: var(--card-bg);
+     color: var(--nav-text);
+-    border: 1px solid var(--primary);
+-    opacity: 0.8;
+ }
+ 
+-.signupButton {
+-    background-color: var(--primary);
+-    color: var(--background);
++.ghost:hover {
++    background: var(--hover-bg);
++    color: var(--primary);
+ }
+ 
+-.loginButton:hover {
+-    opacity: 1;
+-    background-color: var(--hover-bg);
+-    border-color: var(--primary-dark);
+-    color: var(--primary);
++.primary {
++    border: 1px solid transparent;
++    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
++    color: #fff;
++    box-shadow: 0 8px 22px rgba(18, 138, 85, 0.28);
+ }
+ 
+-.signupButton:hover {
+-    background-color: var(--primary-dark);
+-    transform: translateY(-2px);
++.primary:hover {
++    transform: translateY(-1px);
+ }
+ 
+ .menuButton {
+     display: none;
+     background: none;
+-    border: none;
++    border: 1px solid var(--border);
++    border-radius: 10px;
++    padding: 9px 10px;
+     cursor: pointer;
+-    padding: 0.5rem;
+     color: var(--nav-text);
+ }
+ 
+-.menuIcon {
++.menuIcon,
++.menuIcon::before,
++.menuIcon::after {
+     display: block;
+-    width: 24px;
++    width: 20px;
+     height: 2px;
+-    background-color: currentColor;
++    background: currentColor;
++    border-radius: 2px;
++    transition: all 0.2s ease;
++}
++
++.menuIcon {
+     position: relative;
+-    transition: all 0.3s ease;
+ }
+ 
+ .menuIcon::before,
+ .menuIcon::after {
+     content: '';
+     position: absolute;
+-    width: 24px;
+-    height: 2px;
+-    background-color: currentColor;
+-    transition: all 0.3s ease;
++    left: 0;
+ }
+ 
+-.menuIcon::before {
+-    transform: translateY(-8px);
+-}
++.menuIcon::before { top: -6px; }
++.menuIcon::after { top: 6px; }
+ 
+-.menuIcon::after {
+-    transform: translateY(8px);
++.mobileMenu {
++    display: none;
+ }
+ 
+-@media (max-width: 768px) {
+-    .menuButton {
+-        display: block;
+-        z-index: 1000;
++@media (max-width: 1000px) {
++    .inner {
++        padding: 0 16px;
++        gap: 12px;
++        height: 66px;
+     }
+ 
+-    .navLinks {
+-        position: fixed;
+-        top: 70px;
+-        left: 0;
+-        right: 0;
+-        background-color: var(--nav-bg);
+-        flex-direction: column;
+-        padding: 1.5rem;
+-        gap: 1.5rem;
+-        transform: translateY(-100%);
+-        opacity: 0;
+-        visibility: hidden;
+-        transition: all 0.3s ease;
+-        box-shadow: 0 4px 6px var(--card-shadow);
+-        backdrop-filter: blur(10px);
++    .links,
++    .ghost {
++        display: none;
+     }
+ 
+-    .navLinks.active {
+-        transform: translateY(0);
+-        opacity: 1;
+-        visibility: visible;
++    .logoText {
++        font-size: 17px;
+     }
+ 
+-    .authButtons {
+-        margin: 1rem 0 0 0;
++    .mark {
++        width: 32px;
++        height: 32px;
++        border-radius: 9px;
++    }
++
++    .primary {
++        padding: 10px 14px;
++        font-size: 13px;
++    }
++
++    .menuButton {
++        display: block;
++    }
++
++    .mobileMenu {
++        display: flex;
+         flex-direction: column;
+-        width: 100%;
++        gap: 4px;
++        padding: 0 16px;
++        max-height: 0;
++        overflow: hidden;
++        transition: max-height 0.25s ease, padding 0.25s ease;
++        background: var(--nav-bg);
++        border-bottom: 1px solid var(--border);
+     }
+ 
+-    .loginButton,
+-    .signupButton {
+-        text-align: center;
+-        width: 100%;
++    .mobileMenuOpen {
++        max-height: 460px;
++        padding: 12px 16px 18px;
+     }
+ 
+-    .themeToggle {
+-        margin: 0.5rem 0;
++    .mobileLink {
++        color: var(--nav-text);
++        text-decoration: none;
++        font-weight: 600;
++        font-size: 15px;
++        padding: 10px 4px;
++        border-bottom: 1px solid var(--border);
+     }
+-}
+ 
+-@media (max-width: 480px) {
+-    .navContainer {
+-        padding: 0 1rem;
++    .mobileGhost,
++    .mobilePrimary {
++        display: flex;
++        align-items: center;
++        justify-content: center;
++        margin-top: 10px;
++        border-radius: 12px;
++        padding: 12px 16px;
++        font-weight: 700;
++        font-size: 14.5px;
++        text-decoration: none;
+     }
+ 
+-    .logo {
+-        font-size: 1.25rem;
++    .mobileGhost {
++        border: 1px solid var(--border);
++        color: var(--nav-text);
++        background: var(--card-bg);
+     }
+ 
+-    .navLinks {
+-        padding: 1rem;
++    .mobilePrimary {
++        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
++        color: #fff;
+     }
+-}
+\ No newline at end of file
++}
++
++@media (max-width: 480px) {
++    .primary {
++        display: none;
++    }
++}
+diff --git a/app/components/Navbar.tsx b/app/components/Navbar.tsx
+index 85523fc..81ae7ae 100644
+--- a/app/components/Navbar.tsx
++++ b/app/components/Navbar.tsx
+@@ -1,99 +1,74 @@
+ 'use client'
+ 
+-import { useState, useEffect } from 'react';
++import { useState } from 'react';
+ import Link from 'next/link';
+ import styles from './Navbar.module.css';
++import ThemeToggle from './ThemeToggle';
++import { BRAND_NAME, LOGO_URL, WHATSAPP_LABEL, WHATSAPP_TRIAL_URL, WHATSAPP_URL } from '../lib/site';
++
++const links = [
++    { href: '/', label: 'الرئيسية' },
++    { href: '/#journey', label: 'المسار' },
++    { href: '/courses', label: 'الكورسات' },
++    { href: '/profile', label: 'حسابي' },
++];
+ 
+ export default function Navbar() {
+     const [isMenuOpen, setIsMenuOpen] = useState(false);
+-    const [isDarkMode, setIsDarkMode] = useState(false);
+-
+-    useEffect(() => {
+-        // Check if user has a theme preference
+-        const savedTheme = localStorage.getItem('theme');
+-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+-        console.log(savedTheme);
+-        console.log("run useEffect of dark mode");
+-        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+-            setIsDarkMode(true);
+-            document.documentElement.setAttribute('data-theme', 'dark');
+-        }
+-    }, [isDarkMode]);
+-
+-    const toggleDarkMode = () => {
+-        setIsDarkMode(!isDarkMode);
+-        if (!isDarkMode) {
+-            document.documentElement.setAttribute('data-theme', 'dark');
+-            localStorage.setItem('theme', 'dark');
+-        } else {
+-            document.documentElement.removeAttribute('data-theme');
+-            localStorage.setItem('theme', 'light');
+-        }
+-    };
+ 
+     return (
+-        <nav className={styles.navbar}>
+-            <div className={styles.navContainer}>
+-                <Link href="/" className={styles.logo}>
+-                    LMS Platform
++        <header className={styles.header}>
++            <div className={styles.inner}>
++                <Link href="/" className={styles.logo} aria-label={BRAND_NAME}>
++                    <img src={LOGO_URL} alt={BRAND_NAME} className={styles.mark} width={38} height={38} />
++                    <span className={styles.logoText}>{BRAND_NAME}</span>
+                 </Link>
+ 
+-                <button 
++                <nav className={styles.links}>
++                    {links.map((l) => (
++                        <Link key={l.href} href={l.href} className={styles.link}>{l.label}</Link>
++                    ))}
++                    <Link href="/login" className={styles.link}>دخول</Link>
++                </nav>
++
++                <span className={styles.spacer} />
++
++                <div className={styles.actions}>
++                    <ThemeToggle />
++                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.ghost}>
++                        {WHATSAPP_LABEL}
++                    </a>
++                    <a href={WHATSAPP_TRIAL_URL} target="_blank" rel="noopener noreferrer" className={styles.primary}>
++                        احجز حصة تجريبية
++                    </a>
++                </div>
++
++                <button
++                    type="button"
+                     className={styles.menuButton}
+                     onClick={() => setIsMenuOpen(!isMenuOpen)}
++                    aria-label="القائمة"
++                    aria-expanded={isMenuOpen}
+                 >
+-                    <span className={styles.menuIcon}></span>
++                    <span className={styles.menuIcon} />
+                 </button>
++            </div>
+ 
+-                <div className={`${styles.navLinks} ${isMenuOpen ? styles.active : ''}`}>
+-                    <Link href="/" className={styles.navLink}>
+-                        Home
+-                    </Link>
+-                    <Link href="/courses" className={styles.navLink}>
+-                        Courses
++            <div className={`${styles.mobileMenu} ${isMenuOpen ? styles.mobileMenuOpen : ''}`}>
++                {links.map((l) => (
++                    <Link key={l.href} href={l.href} className={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>
++                        {l.label}
+                     </Link>
+-                    {/* <Link href="/dashboard" className={styles.navLink}>
+-                        Dashboard
+-                    </Link> */}
+-                    <Link href="/profile" className={styles.navLink}>
+-                        Profile
+-                    </Link>
+-                    <Link href="/instructors" className={styles.navLink}>
+-                        join as instructor
+-                    </Link> 
+-                    <button 
+-                        className={styles.themeToggle}
+-                        onClick={toggleDarkMode}
+-                        aria-label="Toggle dark mode"
+-                    >
+-                        {isDarkMode ? (
+-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+-                                <circle cx="12" cy="12" r="5" />
+-                                <line x1="12" y1="1" x2="12" y2="3" />
+-                                <line x1="12" y1="21" x2="12" y2="23" />
+-                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+-                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+-                                <line x1="1" y1="12" x2="3" y2="12" />
+-                                <line x1="21" y1="12" x2="23" y2="12" />
+-                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+-                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+-                            </svg>
+-                        ) : (
+-                            <svg width="20" height="20" viewBox="0 0 24 48" fill="none" stroke="currentColor" strokeWidth="2">
+-                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+-                            </svg>
+-                        )}
+-                    </button>
+-                    <div className={styles.authButtons}>
+-                        <Link href="/login" className={styles.loginButton}>
+-                            Login
+-                        </Link>
+-                        <Link href="/signup" className={styles.signupButton}>
+-                            Sign Up
+-                        </Link>
+-                    </div>
+-                </div>
++                ))}
++                <Link href="/login" className={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>دخول</Link>
++                <Link href="/signup" className={styles.mobileLink} onClick={() => setIsMenuOpen(false)}>إنشاء حساب</Link>
++                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.mobileGhost}>
++                    {WHATSAPP_LABEL}
++                </a>
++                <a href={WHATSAPP_TRIAL_URL} target="_blank" rel="noopener noreferrer" className={styles.mobilePrimary}>
++                    احجز حصة تجريبية
++                </a>
+             </div>
+-        </nav>
++        </header>
+     );
+-} 
+\ No newline at end of file
++}
+diff --git a/app/components/ThemeToggle.module.css b/app/components/ThemeToggle.module.css
+new file mode 100644
+index 0000000..8999894
+--- /dev/null
++++ b/app/components/ThemeToggle.module.css
+@@ -0,0 +1,19 @@
++.toggle {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    width: 40px;
++    height: 40px;
++    border-radius: 12px;
++    border: 1px solid var(--border);
++    background: var(--card-bg);
++    color: var(--nav-text);
++    cursor: pointer;
++    transition: all 0.2s ease;
++    flex: 0 0 auto;
++}
++
++.toggle:hover {
++    background: var(--hover-bg);
++    color: var(--primary);
++}
+diff --git a/app/components/ThemeToggle.tsx b/app/components/ThemeToggle.tsx
+new file mode 100644
+index 0000000..343d2a2
+--- /dev/null
++++ b/app/components/ThemeToggle.tsx
+@@ -0,0 +1,63 @@
++'use client';
++
++import { useEffect, useState } from 'react';
++import styles from './ThemeToggle.module.css';
++
++type Theme = 'light' | 'dark';
++
++// Reads the stored choice, falls back to the system preference, and keeps
++// <html data-theme="..."> in sync. The same key the site already used.
++function resolveTheme(): Theme {
++    try {
++        const stored = localStorage.getItem('theme');
++        if (stored === 'light' || stored === 'dark') return stored;
++    } catch {
++        /* private mode: fall through to the system preference */
++    }
++    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
++}
++
++export default function ThemeToggle() {
++    const [theme, setTheme] = useState<Theme>('light');
++
++    useEffect(() => {
++        const initial = resolveTheme();
++        setTheme(initial);
++        document.documentElement.setAttribute('data-theme', initial);
++    }, []);
++
++    const toggle = () => {
++        const next: Theme = theme === 'dark' ? 'light' : 'dark';
++        setTheme(next);
++        document.documentElement.setAttribute('data-theme', next);
++        try {
++            localStorage.setItem('theme', next);
++        } catch {
++            /* the choice just does not persist */
++        }
++    };
++
++    const label = theme === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي';
++
++    return (
++        <button
++            type="button"
++            className={styles.toggle}
++            onClick={toggle}
++            aria-label={label}
++            aria-pressed={theme === 'dark'}
++            title={label}
++        >
++            {theme === 'dark' ? (
++                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
++                    <circle cx="12" cy="12" r="4.5" />
++                    <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
++                </svg>
++            ) : (
++                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
++                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
++                </svg>
++            )}
++        </button>
++    );
++}
+diff --git a/app/courses/courses.module.css b/app/courses/courses.module.css
+index 58da1a9..a62d22b 100644
+--- a/app/courses/courses.module.css
++++ b/app/courses/courses.module.css
+@@ -1,7 +1,16 @@
+ .courses {
+     min-height: 100vh;
+     background-color: var(--background);
+-    padding-top: 80px;
++    /* clears the fixed navbar so the page title is not tucked under it */
++    padding-top: 110px;
++    direction: rtl;
++}
++
++/* Inside the homepage the section is already inside its own wrapper, so it must
++   not reserve a full screen height or repeat the page padding. */
++.embedded {
++    min-height: 0;
++    padding-top: 0;
+ }
+ 
+ .container {
+@@ -92,18 +101,20 @@
+ }
+ 
+ .coursePrice {
+-    
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+-    padding: 0 2rem 2rem;
++    flex-wrap: wrap;
++    gap: 0.75rem;
++    padding: 1.25rem 2rem 2rem;
+     border-top: 1px solid var(--border);
+- 
+ }
+ 
+ 
+ .price {
+-    font-size: 1.5rem;
++    flex: 1 1 160px;
++    line-height: 1.5;
++    font-size: 1.1rem;
+     color: var(--primary);
+     font-weight: 600;
+     background-color: var(--card-bg);
+@@ -163,6 +174,60 @@
+     transform: translateY(-2px);
+ }
+ 
++/* Empty state: the public API answers 401, so visitors see this instead of a
++   blank section. Same block is used while the list errors. */
++.emptyState {
++    display: flex;
++    flex-direction: column;
++    align-items: center;
++    gap: 0.75rem;
++    text-align: center;
++    max-width: 520px;
++    margin: 0 auto 2rem;
++    padding: 3rem 2rem;
++    background: var(--card-bg);
++    border: 1px dashed rgba(0, 200, 83, 0.4);
++    border-radius: 16px;
++}
++
++.emptyIcon {
++    font-size: 2.5rem;
++    line-height: 1;
++}
++
++.emptyState h3 {
++    font-size: 1.5rem;
++    font-weight: 700;
++    color: var(--foreground);
++    margin: 0;
++}
++
++.emptyState p {
++    color: var(--text-light);
++    line-height: 1.7;
++    margin: 0;
++}
++
++.emptyButton {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    gap: 0.5rem;
++    margin-top: 0.75rem;
++    padding: 0.9rem 1.9rem;
++    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
++    color: #fff;
++    font-weight: 700;
++    font-size: 1rem;
++    border-radius: 10px;
++    text-decoration: none;
++    transition: all 0.3s ease;
++}
++
++.emptyButton:hover {
++    transform: translateY(-2px);
++}
++
+ /* Responsive Design */
+ @media (max-width: 768px) {
+     .header h2 {
+diff --git a/app/courses/page.tsx b/app/courses/page.tsx
+index 80c1640..e31f7dc 100644
+--- a/app/courses/page.tsx
++++ b/app/courses/page.tsx
+@@ -9,6 +9,7 @@ import { sendIpApi, verifyTokenApi } from '../apis/auth';
+ import { getCourses } from '../apis/course';
+ import {back_end_base_url} from "@/config/config"
+ import { formatCoursePrice } from '../lib/price';
++import { WHATSAPP_LABEL, WHATSAPP_URL } from '../lib/site';
+ 
+ const baseUrl = `${back_end_base_url}api`;
+ // const baseUrl = "http://localhost:4000/api";
+@@ -126,7 +127,9 @@ const groupB: Group={
+ // ]
+ 
+ 
+-export default function CoursesPage() {
++// `embedded` is set when the page is used inside the homepage: the homepage
++// already renders its own header, navbar and section title above it.
++export default function CoursesPage({ embedded = false }: { embedded?: boolean } = {}) {
+ 
+         // In your component:
+     const [isModalstudentOpen, setIsModalstudentOpen] = useState(false);
+@@ -167,18 +170,26 @@ export default function CoursesPage() {
+     const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+     const [isModalOpen, setIsModalOpen] = useState(false);
+     const [showMore, setShowMore] = useState(false);
++    const [isLoadingCourses, setIsLoadingCourses] = useState(true);
++    const [coursesFailed, setCoursesFailed] = useState(false);
+ 
++    // The courses API answers 401 to visitors who are not logged in, so an empty
++    // list is the normal case on the public site. No error toast: the Arabic
++    // empty state below is what the parent sees.
+     const fetchCourses = async () => {
++        setIsLoadingCourses(true);
+         try {
+             const response = await getCourses();
+             if(response instanceof Error){
+-                showNotification("Error fetching courses!", notificationStatus.error);
++                setCoursesFailed(true);
+                 return;
+             }
+-            setCourses(response.data);
++            setCourses(Array.isArray(response?.data) ? response.data : []);
+         } catch (error) {
+             console.error("Error fetching courses:", error);
+-            showNotification("Error fetching courses!", notificationStatus.error);
++            setCoursesFailed(true);
++        } finally {
++            setIsLoadingCourses(false);
+         }
+     };
+     useEffect(() => {
+@@ -258,34 +269,38 @@ export default function CoursesPage() {
+     };
+ 
+     return (
+-        <div className={styles.courses}>
+-            <Navbar />
++        <div className={`${styles.courses} ${embedded ? styles.embedded : ''}`}>
++            {!embedded && <Navbar />}
+             <div className={styles.container}>
+-                <div className={styles.header}>
+-                    <h2>Our Courses</h2>
+-                    <p>Explore our selection of robotics courses</p>
+-                </div>
++                {!embedded && (
++                    <div className={styles.header}>
++                        <h2>الكورسات</h2>
++                        <p>اختار الكورس المناسب لطفلك</p>
++                    </div>
++                )}
+ 
+                 <div className={styles.grid}>
+                     {courses.slice(0, showMore ? courses.length : 3).map((courseDetails:Course) => (
+                         <div key={courseDetails._id} className={styles.courseCard}>
+                             <div className={styles.courseImage}>
+-                                <img 
+-                                    src={courseDetails.imageUrl}
+-                                    alt={courseDetails.title}
+-                                    className={styles.courseImage}
+-                                />
++                                {courseDetails.imageUrl && (
++                                    <img
++                                        src={courseDetails.imageUrl}
++                                        alt={courseDetails.title}
++                                        className={styles.courseImage}
++                                    />
++                                )}
+                             </div>
+                             <div className={styles.courseContent}>
+                                 <h3>{courseDetails.title}</h3>
+                                 <p>
+-                                    {courseDetails.description.length > 120
+-                                        ? `${courseDetails.description.substring(0, 120)}...`
++                                    {(courseDetails.description ?? '').length > 120
++                                        ? `${(courseDetails.description ?? '').substring(0, 120)}...`
+                                         : courseDetails.description}
+                                 </p>
+                                 <div className={styles.courseMeta}>
+-                                    <div> {courseDetails.isOpen ? 'Open' : 'Closed'}</div>
+-                                    {(courseDetails.avilableGroups && courseDetails.avilableGroups.length > 0) && <div> next group start in {courseDetails.avilableGroups?.[0].startDate}</div>}
++                                    <div> {courseDetails.isOpen ? 'متاح للتسجيل' : 'التسجيل مقفول'}</div>
++                                    {(courseDetails.avilableGroups && courseDetails.avilableGroups.length > 0) && <div> أقرب مجموعة تبدأ {courseDetails.avilableGroups?.[0].startDate}</div>}
+                                 </div>
+                                 <button 
+                                     className={styles.courseButton}
+@@ -312,6 +327,21 @@ export default function CoursesPage() {
+                         </div>
+                     ))}
+                 </div>
++                {!isLoadingCourses && (courses.length === 0 || coursesFailed) && (
++                    <div className={styles.emptyState}>
++                        <span className={styles.emptyIcon}>💬</span>
++                        <h3>الكورسات بتتحدث</h3>
++                        <p>كلمنا على واتساب وهنقولك الكورسات المتاحة والمواعيد.</p>
++                        <a
++                            href={WHATSAPP_URL}
++                            target="_blank"
++                            rel="noopener noreferrer"
++                            className={styles.emptyButton}
++                        >
++                            {WHATSAPP_LABEL}
++                        </a>
++                    </div>
++                )}
+                 {courses.length > 3 && (
+                     <div style={{ textAlign: 'center', marginTop: '2rem' }}>
+                         <button
+@@ -340,7 +370,7 @@ export default function CoursesPage() {
+                                 e.currentTarget.style.boxShadow = '0 2px 8px rgba(79, 70, 229, 0.08)';
+                             }}
+                         >
+-                            {showMore ? 'Show Less' : 'Show More'}
++                            {showMore ? 'شوف أقل' : 'شوف المزيد'}
+                         </button>
+                     </div>
+                 )}
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 20a564b..3bd1256 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -1,6 +1,7 @@
+ import type { Metadata } from "next";
+ import { Geist, Geist_Mono } from "next/font/google";
+ import "./globals.css";
++import "./theme.css";
+ 
+ const geistSans = Geist({
+   variable: "--font-geist-sans",
+@@ -23,13 +24,20 @@ export const metadata: Metadata = {
+   // },
+ };
+ 
++// Sets data-theme before the first paint so a saved dark choice never flashes light.
++const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',(t==='dark'||t==='light')?t:(d?'dark':'light'));}catch(e){}})();`;
++
+ export default function RootLayout({
+   children,
+ }: Readonly<{
+   children: React.ReactNode;
+ }>) {
+   return (
+-    <html lang="en">
++    <html lang="en" suppressHydrationWarning>
++
++      <head>
++        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
++      </head>
+ 
+       <body className={`${geistSans.variable} ${geistMono.variable}`}>
+         {children}
+diff --git a/app/lib/site.ts b/app/lib/site.ts
+new file mode 100644
+index 0000000..f868459
+--- /dev/null
++++ b/app/lib/site.ts
+@@ -0,0 +1,13 @@
++// Site-wide constants: brand asset and contact links.
++// LOGO_URL is the asset that already exists on Cloudinary (the same file the old
++// slider used as its first slide), so nothing new needs to be uploaded. The hero
++// art is drawn in CSS, no image needed.
++export const BRAND_NAME = 'Code Minds';
++export const LOGO_URL = 'https://res.cloudinary.com/dhaj9qyjv/image/upload/v1766353652/android-chrome-512x512_hp3dug.png';
++export const WHATSAPP_NUMBER = '+201125713724';
++export const WHATSAPP_LABEL = 'كلمنا على واتساب';
++export const FACEBOOK_URL = 'https://www.facebook.com/mauqea';
++
++// Prefilled Arabic messages, built with the WhatsApp link tool so the encoding is canonical.
++export const WHATSAPP_URL = 'https://wa.me/201125713724?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D9%83%D9%88%D8%AF+%D9%85%D8%A7%D9%8A%D9%86%D8%AF%D8%B2%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B9%D8%B1%D9%81+%D8%A3%D9%86%D8%B3%D8%A8+%D9%83%D9%88%D8%B1%D8%B3+%D9%84%D8%A7%D8%A8%D9%86%D9%8A.+%D8%B3%D9%86%D9%87+%D9%83%D8%A7%D9%85+%D9%88%D9%85%D8%B3%D8%AA%D9%88%D8%A7%D9%87+%D8%A5%D9%8A%D9%87%D8%9F';
++export const WHATSAPP_TRIAL_URL = 'https://wa.me/201125713724?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D9%83%D9%88%D8%AF+%D9%85%D8%A7%D9%8A%D9%86%D8%AF%D8%B2%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%AD%D8%AC%D8%B2+%D8%AD%D8%B5%D8%A9+%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9+%D9%84%D8%A7%D8%A8%D9%86%D9%8A.+%D8%B3%D9%86%D9%87+%D9%83%D8%A7%D9%85+%D9%88%D8%A5%D9%8A%D9%87+%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%D8%9F';
+diff --git a/app/page.module.css b/app/page.module.css
+index 511d84b..d672be9 100644
+--- a/app/page.module.css
++++ b/app/page.module.css
+@@ -1,790 +1,755 @@
+ /* ═══════════════════════════════════════════════════════════════
+-   page.module.css — CodeMinds HomePage
++   page.module.css — CodeMinds homepage (design v2)
++   Colours come from app/theme.css; nothing is hardcoded per page.
+    ═══════════════════════════════════════════════════════════════ */
+ 
+-/* ── Base ───────────────────────────────────────────────────── */
+ .container {
+     min-height: 100vh;
+-    background-color: var(--background);
+-    padding-top: 80px;
++    background-color: var(--cm-bg);
++    color: var(--cm-ink);
+     direction: rtl;
+ }
+ 
+-/* ── Section Header (shared) ────────────────────────────────── */
+-.sectionHeader {
+-    text-align: center;
+-    margin-bottom: 3rem;
++.wrap {
++    max-width: 1180px;
++    margin: 0 auto;
++    padding: 0 28px;
+ }
+ 
+-.sectionHeader h2 {
+-    font-size: 2.2rem;
+-    font-weight: 700;
+-    color: var(--foreground);
+-    margin-bottom: 0.75rem;
++/* ── Hero ───────────────────────────────────────────────────── */
++.hero {
++    background:
++        radial-gradient(800px 400px at 85% -20%, rgba(34, 197, 94, 0.18), transparent 60%),
++        linear-gradient(180deg, var(--cm-mint2), var(--cm-bg));
+ }
+ 
+-.sectionHeader p {
+-    color: var(--text-light);
+-    font-size: 1.1rem;
+-    max-width: 600px;
+-    margin: 0 auto;
+-    line-height: 1.7;
++.hero > .wrap {
++    display: grid;
++    grid-template-columns: 1.05fr 0.95fr;
++    gap: 46px;
++    align-items: center;
++    padding-top: 54px;
++    padding-bottom: 60px;
+ }
+ 
+-.sectionBadge {
+-    display: inline-block;
+-    background: rgba(0, 200, 83, 0.12);
+-    color: var(--primary);
+-    border: 1px solid rgba(0, 200, 83, 0.3);
+-    border-radius: 20px;
+-    padding: 0.3rem 1rem;
+-    font-size: 0.85rem;
+-    font-weight: 600;
+-    margin-bottom: 0.75rem;
+-    letter-spacing: 0.05em;
++.heroText {
++    min-width: 0;
+ }
+ 
+-/* ── Hero ───────────────────────────────────────────────────── */
+-.hero {
+-    background: linear-gradient(135deg, rgba(18, 18, 18, 0.97) 0%, rgba(0, 40, 20, 0.95) 100%),
+-                url('/hero-bg.jpg') center/cover;
+-    color: var(--nav-text);
+-    padding: 7rem 2rem;
+-    text-align: center;
+-    position: relative;
+-    overflow: hidden;
++.pill {
++    display: inline-flex;
++    align-items: center;
++    gap: 9px;
++    background: var(--cm-surface);
++    border: 1px solid var(--cm-line);
++    color: var(--cm-heading);
++    font-weight: 700;
++    font-size: 13px;
++    padding: 8px 14px;
++    border-radius: 999px;
+ }
+ 
+-.hero::before {
++.pill::before {
+     content: '';
+-    position: absolute;
+-    inset: 0;
+-    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0, 200, 83, 0.08) 0%, transparent 70%);
++    width: 8px;
++    height: 8px;
++    border-radius: 50%;
++    background: var(--cm-accent);
+ }
+ 
+-.heroContent {
+-    max-width: 750px;
+-    margin: 0 auto;
+-    position: relative;
+-    z-index: 1;
+-    animation: fadeUp 0.8s ease both;
++.title {
++    font-size: 52px;
++    line-height: 1.18;
++    letter-spacing: -0.5px;
++    margin: 18px 0 16px;
++    color: var(--cm-heading);
++    font-weight: 800;
+ }
+ 
+-.heroTitle {
+-    font-size: 3.5rem;
+-    margin-bottom: 1.25rem;
+-    font-weight: 800;
+-    line-height: 1.2;
+-    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 60%, #fff 100%);
+-    -webkit-background-clip: text;
+-    -webkit-text-fill-color: transparent;
+-    background-clip: text;
++.titleAccent {
++    color: var(--cm-brand);
+ }
+ 
+-.heroSubtitle {
+-    font-size: 1.2rem;
+-    margin-bottom: 2.5rem;
+-    opacity: 0.85;
+-    line-height: 1.7;
+-    color: var(--text-light);
++.sub {
++    font-size: 18px;
++    line-height: 1.85;
++    color: var(--cm-muted);
++    max-width: 520px;
+ }
+ 
+-/* ── Search Bar ─────────────────────────────────────────────── */
+-.searchBar {
++.cta {
+     display: flex;
+-    gap: 0;
+-    max-width: 540px;
+-    margin: 0 auto 2rem;
++    gap: 12px;
++    margin-top: 26px;
++    flex-wrap: wrap;
++}
++
++.btnPrimary,
++.btnGhost {
++    display: inline-flex;
++    align-items: center;
++    justify-content: center;
++    gap: 8px;
+     border-radius: 12px;
+-    overflow: hidden;
+-    border: 1.5px solid rgba(0, 200, 83, 0.4);
+-    background: rgba(30, 30, 30, 0.8);
+-    backdrop-filter: blur(10px);
+-    transition: border-color 0.3s ease;
++    padding: 12px 20px;
++    font-weight: 700;
++    font-size: 15px;
++    border: 1px solid transparent;
++    text-decoration: none;
++    transition: all 0.2s ease;
+ }
+ 
+-.searchBar:focus-within {
+-    border-color: var(--primary);
+-    box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.15);
++.btnPrimary {
++    background: linear-gradient(135deg, var(--cm-g500), var(--cm-g700));
++    color: var(--cm-on-brand);
++    box-shadow: var(--cm-shadow-brand);
+ }
+ 
+-.searchInput {
+-    flex: 1;
+-    padding: 0.9rem 1.25rem;
+-    background: transparent;
+-    border: none;
+-    color: var(--foreground);
+-    font-size: 1rem;
+-    outline: none;
+-    text-align: right;
++.btnPrimary:hover {
++    transform: translateY(-1px);
++}
++
++.btnGhost {
++    border-color: var(--cm-line);
++    background: var(--cm-surface);
++    color: var(--cm-heading);
+ }
+ 
+-.searchInput::placeholder { color: var(--text-light); }
++.btnGhost:hover {
++    background: var(--cm-mint);
++}
+ 
+-.searchBtn {
++.chips {
+     display: flex;
+-    align-items: center;
+-    gap: 0.5rem;
+-    padding: 0.9rem 1.5rem;
+-    background: var(--primary);
+-    color: #000;
+-    border: none;
+-    font-weight: 700;
+-    font-size: 0.95rem;
+-    cursor: pointer;
+-    transition: background 0.2s ease;
++    gap: 10px;
++    margin-top: 24px;
++    flex-wrap: wrap;
++}
++
++.chip {
++    background: var(--cm-surface);
++    border: 1px solid var(--cm-line);
++    border-radius: 999px;
++    padding: 9px 15px;
++    font-size: 13.5px;
++    color: var(--cm-heading);
++    font-weight: 600;
+ }
+ 
+-.searchBtn:hover { background: var(--primary-dark); }
++.heroArt {
++    position: relative;
++    height: 400px;
++    border-radius: 26px;
++    background: linear-gradient(135deg, var(--cm-g700), var(--cm-g900));
++    box-shadow: var(--cm-shadow-lift);
++    overflow: hidden;
++    display: grid;
++    place-items: center;
++}
+ 
+-/* ── CTA Button ─────────────────────────────────────────────── */
+-.ctaButton {
+-    display: inline-flex;
+-    align-items: center;
+-    gap: 0.75rem;
+-    padding: 1rem 2.25rem;
+-    background: var(--primary);
+-    color: #000;
+-    text-decoration: none;
+-    border-radius: 10px;
+-    font-weight: 700;
+-    font-size: 1.05rem;
+-    transition: all 0.3s ease;
+-    border: none;
+-    cursor: pointer;
++.heroArt::after {
++    content: '';
++    position: absolute;
++    inset: 0;
++    background: radial-gradient(320px 200px at 78% 18%, rgba(34, 197, 94, 0.38), transparent 70%);
+ }
+ 
+-.ctaButton:hover {
+-    background: var(--primary-dark);
+-    transform: translateY(-3px);
+-    box-shadow: 0 8px 24px rgba(0, 200, 83, 0.3);
++.codeCard {
++    position: relative;
++    z-index: 2;
++    background: rgba(255, 255, 255, 0.08);
++    border: 1px solid rgba(255, 255, 255, 0.2);
++    border-radius: 18px;
++    padding: 22px 24px;
++    color: #e6f6ec;
++    font-size: 15px;
++    line-height: 2.1;
++    direction: ltr;
++    text-align: left;
++    width: 78%;
++    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+ }
+ 
+-.ctaText { font-weight: 700; }
++.codeCard b {
++    color: #7ef0a8;
++}
+ 
+-.ctaIcon { transition: transform 0.3s ease; }
+-.ctaButton:hover .ctaIcon { transform: translateX(-4px); }
++.badge {
++    position: absolute;
++    bottom: 22px;
++    right: 22px;
++    z-index: 3;
++    background: #fff;
++    border-radius: 14px;
++    padding: 12px 16px;
++    font-size: 13px;
++    font-weight: 700;
++    color: var(--cm-g900);
++    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
++}
+ 
+-/* ── Stats ──────────────────────────────────────────────────── */
+-.statsSection {
+-    display: grid;
+-    grid-template-columns: repeat(4, 1fr);
+-    gap: 1px;
+-    background: var(--border);
+-    border-top: 1px solid var(--border);
+-    border-bottom: 1px solid var(--border);
++/* ── Trust strip ────────────────────────────────────────────── */
++.strip {
++    background: var(--cm-g900);
++    color: var(--cm-on-brand-soft);
+ }
+ 
+-.statCard {
++.stripInner {
++    max-width: 1180px;
++    margin: 0 auto;
++    padding: 20px 28px;
+     display: flex;
+-    flex-direction: column;
+-    align-items: center;
+-    gap: 0.5rem;
+-    padding: 2.5rem 1rem;
+-    background: var(--card-bg);
+-    transition: background 0.3s ease;
+-    text-align: center;
++    gap: 40px;
++    justify-content: space-between;
++    flex-wrap: wrap;
++    font-size: 14px;
++    font-weight: 600;
+ }
+ 
+-.statCard:hover { background: var(--hover-bg); }
++.stripItem b {
++    color: #7ef0a8;
++}
+ 
+-.statIcon { font-size: 2rem; }
++/* ── Shared section head ────────────────────────────────────── */
++.section {
++    padding: 70px 0;
++}
+ 
+-.statValue {
+-    font-size: 2.5rem;
+-    font-weight: 800;
+-    color: var(--primary);
+-    line-height: 1;
++.head {
++    text-align: center;
++    margin-bottom: 40px;
+ }
+ 
+-.statLabel {
+-    font-size: 0.95rem;
+-    color: var(--text-light);
++.kicker {
++    color: var(--cm-brand);
++    font-weight: 800;
++    font-size: 14px;
+ }
+ 
+-/* ── Road Map ───────────────────────────────────────────────── */
+-.roadmapSection {
+-    padding: 6rem 2rem;
+-    max-width: 1100px;
+-    margin: 0 auto;
++.headH2 {
++    font-size: 36px;
++    color: var(--cm-heading);
++    margin: 10px 0 12px;
++    font-weight: 800;
+ }
+ 
+-.roadmapTimeline {
+-    display: flex;
+-    align-items: flex-start;
+-    justify-content: center;
+-    gap: 0;
+-    margin-bottom: 3rem;
+-    position: relative;
++.headP {
++    color: var(--cm-muted);
++    font-size: 16.5px;
+ }
+ 
+-.roadmapStep {
+-    display: flex;
+-    flex-direction: column;
+-    align-items: center;
+-    cursor: pointer;
+-    position: relative;
+-    flex: 1;
++/* ── Journey ────────────────────────────────────────────────── */
++.journey {
++    background: linear-gradient(180deg, var(--cm-bg), var(--cm-mint2));
++    border-top: 1px solid var(--cm-line);
++    border-bottom: 1px solid var(--cm-line);
++    padding-top: 70px;
+ }
+ 
+-.stepDot {
+-    width: 64px;
+-    height: 64px;
+-    border-radius: 50%;
+-    background: var(--card-bg);
+-    border: 2.5px solid var(--border);
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    transition: all 0.35s ease;
+-    z-index: 2;
++.journeyTrack {
+     position: relative;
++    height: 400vh;
+ }
+ 
+-.roadmapStepActive .stepDot {
+-    border-color: var(--step-color, var(--primary));
+-    background: rgba(0, 200, 83, 0.1);
+-    box-shadow: 0 0 0 6px rgba(0, 200, 83, 0.12);
+-    transform: scale(1.15);
++.journeySticky {
++    position: sticky;
++    top: 0;
++    height: 100vh;
++    overflow: hidden;
+ }
+ 
+-.stepIcon { font-size: 1.5rem; }
++.journeyInner {
++    position: relative;
++    height: 100%;
++    max-width: 1080px;
++    margin: 0 auto;
++    padding: 0 28px;
++}
+ 
+-.stepLine {
++.rail {
+     position: absolute;
+-    top: 32px;
++    top: 12%;
++    bottom: 14%;
+     left: 50%;
+-    width: 100%;
+-    height: 2px;
+-    background: var(--border);
++    width: 4px;
++    transform: translateX(-50%);
+     z-index: 1;
+ }
+ 
+-.roadmapStepActive .stepLine { background: var(--primary); }
++.railLine {
++    position: absolute;
++    inset: 0;
++    border-radius: 4px;
++    background: repeating-linear-gradient(180deg, var(--cm-g400) 0 10px, transparent 10px 20px);
++    opacity: 0.55;
++}
+ 
+-.stepLabel {
+-    margin-top: 0.75rem;
+-    text-align: center;
+-    display: flex;
+-    flex-direction: column;
+-    gap: 0.2rem;
++.node {
++    position: absolute;
++    left: 50%;
++    margin-left: -13px;
++    width: 26px;
++    height: 26px;
++    margin-top: -13px;
++    border-radius: 50%;
++    background: var(--cm-surface);
++    border: 4px solid var(--cm-g400);
++    opacity: 0.45;
++    transition: all 0.35s ease;
+ }
+ 
+-.stepAge {
+-    font-size: 0.8rem;
+-    color: var(--primary);
+-    font-weight: 600;
++.nodeOn {
++    border-color: var(--cm-brand);
++    box-shadow: 0 0 0 8px rgba(22, 163, 74, 0.15);
++    opacity: 1;
+ }
+ 
+-.stepName {
+-    font-size: 0.85rem;
+-    color: var(--text-light);
++.train {
++    position: absolute;
++    left: 50%;
++    margin-left: -28px;
++    margin-top: -28px;
++    width: 56px;
++    height: 56px;
++    border-radius: 16px;
++    background: linear-gradient(135deg, var(--cm-g500), var(--cm-g700));
++    color: #fff;
++    display: grid;
++    place-items: center;
++    box-shadow: 0 14px 30px rgba(18, 138, 85, 0.45);
++    z-index: 5;
+ }
+ 
+-/* Road Map Detail Card */
+-.roadmapDetail {
++.stage {
++    position: absolute;
++    inset: 0;
+     display: grid;
+     grid-template-columns: 1fr 1fr;
+-    gap: 2rem;
+-    background: var(--card-bg);
+-    border: 1px solid var(--border);
+-    border-radius: 16px;
+-    padding: 2.5rem;
+-    animation: fadeUp 0.4s ease both;
++    align-items: center;
++    gap: 60px;
++    opacity: 0;
++    pointer-events: none;
++    will-change: opacity;
+ }
+ 
+-.roadmapDetailLeft { display: flex; flex-direction: column; gap: 1rem; }
+-
+-.detailIcon { font-size: 3rem; }
+-
+-.roadmapDetailLeft h3 {
+-    font-size: 1.8rem;
+-    font-weight: 700;
+-    color: var(--foreground);
+-    margin: 0;
++.stageOn {
++    pointer-events: auto;
+ }
+ 
+-.detailAge {
+-    font-size: 0.9rem;
+-    color: var(--primary);
+-    font-weight: 600;
++.stageAge {
++    text-align: center;
+ }
+ 
+-.detailDesc {
+-    color: var(--text-light);
+-    line-height: 1.7;
++.stageAgeNum {
++    font-size: 64px;
++    font-weight: 900;
++    color: var(--cm-heading);
++    line-height: 1;
+ }
+ 
+-.detailBtn {
+-    display: inline-flex;
+-    align-items: center;
+-    padding: 0.75rem 1.5rem;
+-    background: var(--primary);
+-    color: #000;
+-    border-radius: 8px;
++.stageAgeLabel {
++    font-size: 15px;
++    color: var(--cm-muted);
+     font-weight: 700;
+-    text-decoration: none;
+-    transition: all 0.3s ease;
+-    align-self: flex-start;
++    margin-top: 6px;
+ }
+ 
+-.detailBtn:hover {
+-    background: var(--primary-dark);
+-    transform: translateX(-4px);
++.stageCard {
++    background: var(--cm-surface);
++    border: 1px solid var(--cm-line);
++    border-radius: 22px;
++    padding: 26px 28px;
++    box-shadow: var(--cm-shadow-card);
++    max-width: 420px;
+ }
+ 
+-.roadmapDetailRight h4 {
+-    font-size: 1.1rem;
+-    font-weight: 600;
+-    color: var(--foreground);
+-    margin-bottom: 1.25rem;
++.cardAge {
++    display: none;
++    font-size: 13px;
++    font-weight: 800;
++    color: var(--cm-brand);
+ }
+ 
+-.benefitsList {
+-    list-style: none;
+-    padding: 0;
+-    margin: 0;
+-    display: flex;
+-    flex-direction: column;
+-    gap: 0.75rem;
++.stageCard h3 {
++    font-size: 24px;
++    color: var(--cm-heading);
++    margin: 8px 0 10px;
++    font-weight: 800;
+ }
+ 
+-.benefitItem {
+-    display: flex;
+-    align-items: center;
+-    gap: 0.75rem;
+-    color: var(--text-light);
+-    font-size: 1rem;
+-    padding: 0.75rem 1rem;
+-    background: var(--background);
+-    border-radius: 8px;
+-    border: 1px solid var(--border);
+-    transition: border-color 0.3s ease;
++.stageCard p {
++    color: var(--cm-muted);
++    font-size: 15.5px;
++    line-height: 1.85;
+ }
+ 
+-.benefitItem:hover { border-color: var(--primary); color: var(--foreground); }
++.stageTags {
++    display: flex;
++    gap: 8px;
++    margin-top: 16px;
++    flex-wrap: wrap;
++}
+ 
+-.checkIcon {
+-    color: var(--primary);
++.tag {
++    font-size: 12.5px;
+     font-weight: 700;
+-    font-size: 1.1rem;
++    color: var(--cm-heading);
++    background: var(--cm-mint);
++    border-radius: 999px;
++    padding: 6px 12px;
+ }
+ 
+-/* ── Benefits Grid ──────────────────────────────────────────── */
+-.benefitsSection {
+-    padding: 6rem 2rem;
+-    background: var(--card-bg);
+-    border-top: 1px solid var(--border);
+-    border-bottom: 1px solid var(--border);
++.hint {
++    position: absolute;
++    bottom: 26px;
++    left: 50%;
++    transform: translateX(-50%);
++    color: var(--cm-muted);
++    font-size: 13px;
++    font-weight: 700;
+ }
+ 
+-.benefitsGrid {
++/* ── Three steps ────────────────────────────────────────────── */
++.grid3 {
+     display: grid;
+     grid-template-columns: repeat(3, 1fr);
+-    gap: 1.5rem;
+-    max-width: 1100px;
+-    margin: 0 auto;
+-}
+-
+-.benefitCard {
+-    background: var(--background);
+-    border: 1px solid var(--border);
+-    border-radius: 14px;
+-    padding: 2rem 1.5rem;
+-    text-align: center;
+-    transition: all 0.35s ease;
+-    animation: fadeUp 0.5s ease both;
++    gap: 22px;
+ }
+ 
+-.benefitCard:hover {
+-    border-color: var(--primary);
+-    transform: translateY(-6px);
+-    box-shadow: 0 12px 32px rgba(0, 200, 83, 0.1);
+-}
+-
+-.benefitIcon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
+-
+-.benefitCard h3 {
+-    font-size: 1.15rem;
+-    font-weight: 600;
+-    color: var(--foreground);
+-    margin-bottom: 0.6rem;
++.card2 {
++    background: var(--cm-surface);
++    border: 1px solid var(--cm-line);
++    border-radius: 20px;
++    padding: 26px;
+ }
+ 
+-.benefitCard p {
+-    color: var(--text-light);
+-    font-size: 0.95rem;
+-    line-height: 1.6;
++.icon {
++    width: 52px;
++    height: 52px;
++    border-radius: 14px;
++    display: grid;
++    place-items: center;
++    background: var(--cm-mint);
++    color: var(--cm-brand);
++    margin-bottom: 16px;
+ }
+ 
+-/* ── Courses Wrapper ────────────────────────────────────────── */
+-.coursesWrapper {
+-    padding: 6rem 2rem;
+-    max-width: 1200px;
+-    margin: 0 auto;
++.card2 h3 {
++    font-size: 20px;
++    color: var(--cm-heading);
++    margin-bottom: 8px;
++    font-weight: 800;
+ }
+-/* ── YouTube ────────────────────────────────────────────────── */
+ 
+-.youtube {
+-    padding: 5rem 2rem;
+-    background: var(--card-bg);
+-    border-top: 1px solid var(--border);
++.card2 p {
++    color: var(--cm-muted);
++    font-size: 15px;
++    line-height: 1.85;
+ }
+ 
++/* ── Videos ─────────────────────────────────────────────────── */
+ .videoGrid {
+-    width: 100%;
+-    max-width: 1200px;
+-    margin: 2.5rem auto 0;
+-
+     display: grid;
+-    grid-template-columns: repeat(2, minmax(0, 1fr));
+-    gap: 2rem;
++    grid-template-columns: repeat(3, minmax(0, 1fr));
++    gap: 22px;
++}
++
++.videoCard {
++    display: flex;
++    flex-direction: column;
++    gap: 10px;
+ }
+ 
+-.videoWrapper {
++.videoFrame {
++    position: relative;
+     width: 100%;
+     aspect-ratio: 16 / 9;
+-
+-    border-radius: 16px;
++    border-radius: 18px;
+     overflow: hidden;
+-    border: 1px solid var(--border);
+-
++    border: 1px solid var(--cm-line);
+     background: #000;
+ }
+ 
+-.videoWrapper iframe {
++.videoFrame iframe {
+     display: block;
+     width: 100%;
+     height: 100%;
+     border: none;
+ }
+ 
+-/* ── Tablet ────────────────────────────────────────────────── */
+-
+-@media (max-width: 768px) {
+-    .youtube {
+-        padding: 4rem 1.25rem;
+-    }
+-
+-    .videoGrid {
+-        grid-template-columns: 1fr;
+-        gap: 1.5rem;
+-        margin-top: 2rem;
+-    }
++.videoThumb {
++    position: absolute;
++    inset: 0;
++    display: block;
++    width: 100%;
++    height: 100%;
++    padding: 0;
++    border: none;
++    background: #000;
++    cursor: pointer;
+ }
+ 
+-/* ── Mobile ────────────────────────────────────────────────── */
+-
+-@media (max-width: 480px) {
+-    .youtube {
+-        padding: 3rem 1rem;
+-    }
+-
+-    .videoGrid {
+-        gap: 1.25rem;
+-    }
+-
+-    .videoWrapper {
+-        border-radius: 12px;
+-    }
++.videoThumb img {
++    display: block;
++    width: 100%;
++    height: 100%;
++    object-fit: cover;
++    opacity: 0.92;
++    transition: opacity 0.3s ease, transform 0.3s ease;
+ }
+ 
+-/* ── Features ───────────────────────────────────────────────── */
+-.features {
+-    padding: 6rem 2rem;
+-    position: relative;
+-    border-top: 1px solid var(--border);
+-    border-bottom: 1px solid var(--border);
++.videoThumb:hover img {
++    opacity: 1;
++    transform: scale(1.03);
+ }
+ 
+-.featureGrid {
++.playBtn {
++    position: absolute;
++    top: 50%;
++    left: 50%;
++    transform: translate(-50%, -50%);
++    width: 56px;
++    height: 56px;
++    border-radius: 50%;
++    background: var(--cm-accent);
++    color: #fff;
+     display: grid;
+-    grid-template-columns: repeat(3, 1fr);
+-    gap: 2rem;
+-    max-width: 1100px;
+-    margin: 0 auto;
++    place-items: center;
++    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
++    pointer-events: none;
+ }
+ 
+-.featureCard {
+-    text-align: center;
+-    padding: 2.5rem 2rem;
+-    background: var(--card-bg);
+-    border-radius: 14px;
+-    border: 1px solid var(--border);
+-    transition: all 0.3s ease;
++.videoTitle {
++    margin: 0;
++    color: var(--cm-heading);
++    font-size: 15px;
++    font-weight: 700;
++    line-height: 1.6;
+ }
+ 
+-.featureCard:hover {
+-    border-color: var(--primary);
+-    transform: translateY(-6px);
+-    box-shadow: 0 12px 32px rgba(0, 200, 83, 0.1);
++/* ── Courses CTA ────────────────────────────────────────────── */
++.coursesCta {
++    display: flex;
++    justify-content: center;
++    margin-top: 6px;
+ }
+ 
+-.featureIconWrap {
+-    font-size: 2.5rem;
+-    margin-bottom: 1rem;
++/* ── WhatsApp band ──────────────────────────────────────────── */
++.band {
++    background: linear-gradient(135deg, var(--cm-g700), var(--cm-g900));
++    border-radius: 26px;
++    padding: 52px;
++    display: flex;
++    align-items: center;
++    justify-content: space-between;
++    gap: 30px;
++    color: var(--cm-on-brand);
++    flex-wrap: wrap;
+ }
+ 
+-.featureCard h3 {
+-    font-size: 1.2rem;
+-    font-weight: 600;
+-    color: var(--primary);
+-    margin-bottom: 0.75rem;
++.band h2 {
++    font-size: 32px;
++    margin-bottom: 10px;
++    font-weight: 800;
+ }
+ 
+-.featureCard p {
+-    color: var(--text-light);
+-    line-height: 1.6;
++.band p {
++    color: var(--cm-on-brand-soft);
++    font-size: 16.5px;
+ }
+ 
+-/* ── Testimonials ───────────────────────────────────────────── */
+-.testimonialsSection {
+-    padding: 6rem 2rem;
+-    background: var(--card-bg);
+-    border-top: 1px solid var(--border);
+-    border-bottom: 1px solid var(--border);
++.bandActions {
++    display: flex;
++    gap: 14px;
++    flex-wrap: wrap;
++    align-items: center;
+ }
+ 
+-.testimonialsGrid {
+-    display: grid;
+-    grid-template-columns: repeat(3, 1fr);
+-    gap: 2rem;
+-    max-width: 1100px;
+-    margin: 0 auto;
++.bandSocial {
++    color: var(--cm-on-brand);
++    font-weight: 700;
++    font-size: 15px;
++    text-decoration: none;
++    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+ }
+ 
+-.testimonialCard {
+-    background: var(--background);
+-    border: 1px solid var(--border);
+-    border-radius: 14px;
+-    padding: 2rem;
+-    position: relative;
+-    transition: all 0.3s ease;
+-}
++/* ── Responsive ─────────────────────────────────────────────── */
++@media (max-width: 900px) {
++    .wrap {
++        padding: 0 20px;
++    }
+ 
+-.testimonialCard:hover {
+-    border-color: var(--primary);
+-    transform: translateY(-4px);
+-    box-shadow: 0 10px 28px rgba(0, 200, 83, 0.08);
+-}
++    .hero > .wrap {
++        grid-template-columns: 1fr;
++        gap: 28px;
++        padding-top: 32px;
++        padding-bottom: 40px;
++    }
+ 
+-.testimonialQuote {
+-    font-size: 4rem;
+-    color: var(--primary);
+-    line-height: 1;
+-    margin-bottom: 0.5rem;
+-    opacity: 0.6;
+-    font-family: Georgia, serif;
+-}
++    .title {
++        font-size: 33px;
++    }
+ 
+-.testimonialText {
+-    color: var(--text-light);
+-    line-height: 1.7;
+-    margin-bottom: 1.5rem;
+-    font-size: 0.98rem;
+-}
++    .sub {
++        font-size: 16px;
++    }
+ 
+-.testimonialAuthor {
+-    display: flex;
+-    align-items: center;
+-    gap: 0.875rem;
+-}
++    .heroArt {
++        height: 240px;
++    }
+ 
+-.testimonialAvatar {
+-    width: 44px;
+-    height: 44px;
+-    border-radius: 50%;
+-    background: rgba(0, 200, 83, 0.15);
+-    border: 1.5px solid var(--primary);
+-    display: flex;
+-    align-items: center;
+-    justify-content: center;
+-    font-weight: 700;
+-    font-size: 1.1rem;
+-    color: var(--primary);
+-    flex-shrink: 0;
+-}
++    .headH2 {
++        font-size: 25px;
++    }
+ 
+-.testimonialAuthor strong {
+-    display: block;
+-    color: var(--foreground);
+-    font-size: 0.95rem;
+-}
++    .section {
++        padding: 44px 0;
++    }
+ 
+-.testimonialAuthor span {
+-    display: block;
+-    color: var(--text-light);
+-    font-size: 0.82rem;
+-}
++    .journey {
++        padding-top: 44px;
++    }
+ 
+-/* ── Newsletter ─────────────────────────────────────────────── */
+-.newsletterSection {
+-    padding: 5rem 2rem;
+-    text-align: center;
+-    background: linear-gradient(135deg, rgba(0, 200, 83, 0.06) 0%, rgba(0, 230, 118, 0.03) 100%);
+-    border-top: 1px solid rgba(0, 200, 83, 0.2);
+-    border-bottom: 1px solid rgba(0, 200, 83, 0.2);
+-}
++    .grid3,
++    .videoGrid {
++        grid-template-columns: 1fr;
++    }
+ 
+-.newsletterContent {
+-    max-width: 560px;
+-    margin: 0 auto;
+-}
++    .band {
++        padding: 28px;
++    }
+ 
+-.newsletterIcon { font-size: 2.5rem; display: block; margin-bottom: 1rem; }
++    .band h2 {
++        font-size: 24px;
++    }
+ 
+-.newsletterContent h2 {
+-    font-size: 2rem;
+-    font-weight: 700;
+-    color: var(--foreground);
+-    margin-bottom: 0.75rem;
+-}
++    /* Journey: rail moves to the right edge, cards take the rest */
++    .journeyInner {
++        padding: 0 20px;
++    }
+ 
+-.newsletterContent p {
+-    color: var(--text-light);
+-    line-height: 1.7;
+-    margin-bottom: 2rem;
+-}
++    .rail {
++        left: auto;
++        right: 34px;
++        top: 10%;
++        bottom: 12%;
++        transform: none;
++    }
+ 
+-.newsletterForm {
+-    display: flex;
+-    gap: 0;
+-    border-radius: 10px;
+-    overflow: hidden;
+-    border: 1.5px solid rgba(0, 200, 83, 0.35);
+-    background: var(--card-bg);
+-    transition: border-color 0.3s ease;
+-}
++    .node {
++        left: auto;
++        right: 23px;
++        margin-left: 0;
++        width: 22px;
++        height: 22px;
++        border-width: 3px;
++        margin-top: -11px;
++    }
+ 
+-.newsletterForm:focus-within {
+-    border-color: var(--primary);
+-    box-shadow: 0 0 0 3px rgba(0, 200, 83, 0.15);
+-}
++    .train {
++        left: auto;
++        right: 11px;
++        margin-left: 0;
++        width: 48px;
++        height: 48px;
++        border-radius: 14px;
++        margin-top: -24px;
++    }
+ 
+-.newsletterInput {
+-    flex: 1;
+-    padding: 0.9rem 1.25rem;
+-    background: transparent;
+-    border: none;
+-    color: var(--foreground);
+-    font-size: 1rem;
+-    outline: none;
+-    text-align: right;
+-}
++    .train svg {
++        width: 21px;
++        height: 21px;
++    }
+ 
+-.newsletterInput::placeholder { color: var(--text-light); }
++    .stage {
++        grid-template-columns: 1fr;
++        padding-right: 74px;
++    }
+ 
+-.newsletterBtn {
+-    padding: 0.9rem 1.5rem;
+-    background: var(--primary);
+-    color: #000;
+-    border: none;
+-    font-weight: 700;
+-    font-size: 0.95rem;
+-    cursor: pointer;
+-    transition: background 0.2s ease;
+-    white-space: nowrap;
+-}
++    .stageAge {
++        display: none;
++    }
+ 
+-.newsletterBtn:hover { background: var(--primary-dark); }
++    .cardAge {
++        display: block;
++    }
+ 
+-.subscribedMsg {
+-    padding: 1rem 2rem;
+-    background: rgba(0, 200, 83, 0.1);
+-    border: 1px solid rgba(0, 200, 83, 0.3);
+-    border-radius: 10px;
+-    color: var(--primary);
+-    font-weight: 600;
+-    font-size: 1.05rem;
+-}
++    .stageCard {
++        padding: 20px;
++        max-width: none;
++    }
+ 
+-/* ── Final CTA ──────────────────────────────────────────────── */
+-.cta {
+-    padding: 6rem 2rem;
+-    text-align: center;
+-    background: var(--background);
+-}
++    .stageCard h3 {
++        font-size: 20px;
++        margin-top: 6px;
++    }
+ 
+-.ctaInner {
+-    max-width: 600px;
+-    margin: 0 auto;
+-}
++    .stageCard p {
++        font-size: 14px;
++        line-height: 1.8;
++    }
+ 
+-.ctaInner h2 {
+-    font-size: 2.5rem;
+-    font-weight: 700;
+-    color: var(--foreground);
+-    margin-bottom: 1rem;
++    .hint {
++        bottom: 14px;
++    }
+ }
+ 
+-.ctaInner p {
+-    color: var(--text-light);
+-    margin-bottom: 2.5rem;
+-    font-size: 1.1rem;
+-    line-height: 1.7;
+-}
++@media (max-width: 480px) {
++    .title {
++        font-size: 28px;
++    }
+ 
+-/* ── Animations ─────────────────────────────────────────────── */
+-@keyframes fadeUp {
+-    from { opacity: 0; transform: translateY(20px); }
+-    to   { opacity: 1; transform: translateY(0); }
++    .stripInner {
++        gap: 12px 22px;
++        font-size: 13px;
++        padding: 16px 20px;
++    }
+ }
+ 
+-.fadeIn { animation: fadeUp 0.4s ease forwards; }
+-
+-/* ── Responsive ─────────────────────────────────────────────── */
+-@media (max-width: 1024px) {
+-    .benefitsGrid,
+-    .featureGrid,
+-    .testimonialsGrid {
+-        grid-template-columns: repeat(2, 1fr);
++/* ── Reduced motion: four stages stacked, no sticky, no animation ── */
++@media (prefers-reduced-motion: reduce) {
++    .journeyTrack {
++        height: auto;
+     }
+-    .statsSection { grid-template-columns: repeat(2, 1fr); }
+-    .roadmapDetail { grid-template-columns: 1fr; }
+-}
+ 
+-@media (max-width: 768px) {
+-    .heroTitle { font-size: 2.4rem; }
+-    .heroSubtitle { font-size: 1rem; }
+-    .sectionHeader h2 { font-size: 1.8rem; }
++    .journeySticky {
++        position: static;
++        height: auto;
++        overflow: visible;
++        padding: 20px 0 30px;
++    }
+ 
+-    .statsSection { grid-template-columns: repeat(2, 1fr); }
++    .journeyInner {
++        height: auto;
++        display: flex;
++        flex-direction: column;
++        gap: 18px;
++    }
+ 
+-    .roadmapTimeline { flex-direction: column; align-items: center; gap: 1rem; }
+-    .stepLine { display: none; }
++    .rail,
++    .hint {
++        display: none;
++    }
+ 
+-    .benefitsGrid,
+-    .featureGrid,
+-    .testimonialsGrid {
+-        grid-template-columns: 1fr;
++    .stage {
++        position: static;
++        inset: auto;
++        opacity: 1 !important;
++        pointer-events: auto;
++        grid-template-columns: 96px 1fr;
++        gap: 18px;
++        align-items: center;
+     }
+ 
+-    .videoWrapper { height: 260px; }
++    .stageAge {
++        display: block;
++    }
+ 
+-    .newsletterForm { flex-direction: column; border-radius: 10px; }
+-    .newsletterBtn { border-radius: 0; }
+-}
++    .cardAge {
++        display: none;
++    }
+ 
+-@media (max-width: 480px) {
+-    .hero { padding: 5rem 1rem; }
+-    .heroTitle { font-size: 2rem; }
+-    .searchBar { flex-direction: column; border-radius: 10px; }
+-    .searchBtn { border-radius: 0 0 8px 8px; }
+-    .statsSection { grid-template-columns: 1fr 1fr; }
+-    .statValue { font-size: 2rem; }
+-}
+-
+-/* ── Legacy (keep for backwards compat) ─────────────────────── */
+-.courseButton {
+-    display: inline-block;
+-    padding: 0.875rem 1.75rem;
+-    background-color: var(--primary);
+-    color: #000;
+-    text-decoration: none;
+-    border-radius: 8px;
+-    font-weight: 600;
+-    transition: all 0.3s ease;
+-    border: none;
+-    cursor: pointer;
++    .stageCard {
++        max-width: none;
++    }
+ }
+-.courseButton:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+\ No newline at end of file
+diff --git a/app/page.tsx b/app/page.tsx
+index 3528d64..318c893 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -4,439 +4,345 @@ import Link from 'next/link';
+ import styles from './page.module.css';
+ import Navbar from './components/Navbar';
+ import Footer from './components/Footer';
+-import Slider from './components/Slider';
+ import { useState, useEffect, useRef } from 'react';
+ import Courses from './courses/page';
+ import { sendIpApi } from './apis/auth';
++import { getCourses } from './apis/course';
+ import NotificationPage from './notification/page';
+-import {back_end_base_url} from "@/config/config"
+-console.log("hello this is the back edn api ",back_end_base_url)
+-const sliderSlides = [
+-    {
+-        title: 'Learn Without Limits',
+-        description: 'Start, switch, or advance your career with thousands of courses from expert instructors.',
+-        image: 'https://res.cloudinary.com/dhaj9qyjv/image/upload/v1766353652/android-chrome-512x512_hp3dug.png'
+-    },
+-    {
+-        title: 'Master New Skills',
+-        description: 'Explore our comprehensive courses in technology, business, and creative arts.',
+-        image: 'https://res.cloudinary.com/dhaj9qyjv/image/upload/v1749405033/codeminds/tntax0rxhmtcndvthdtu.jpg'
+-    },
+-    {
+-        title: 'Join Our Community',
+-        description: 'Learn from expert instructors and connect with fellow students worldwide.',
+-        image: 'https://res.cloudinary.com/dhaj9qyjv/image/upload/v1749404648/codeminds/d0r4kyotyiqgn1zruyqs.jpg'
+-    }
+-];
+-enum notificationStatus { success = "success", error = "error", warning = "warning" }
++import { FACEBOOK_URL, WHATSAPP_LABEL, WHATSAPP_TRIAL_URL, WHATSAPP_URL } from './lib/site';
+ 
+-// ─── Road Map Data ────────────────────────────────────────────────────────────
+-const roadmapSteps = [
++// ─── Journey ──────────────────────────────────────────────────────────────────
++// Four stages, one card on screen at a time. The rail, the train and the fade
++// are driven by scroll progress on the sticky container below.
++const stages = [
+     {
+-        age: '5–7',
+-        label: 'مرحلة الاستكشاف',
+-        course: 'Scratch Jr.',
+-        icon: '🧩',
+-        color: '#00C853',
+-        benefits: ['يطور التفكير الإبداعي', 'يتعلم الأوامر البسيطة', 'يفهم مفهوم التسلسل'],
+-        description: 'الطفل يبدأ بالألعاب المرئية وتحريك الشخصيات بدون كتابة كود'
++        key: '5-7',
++        age: '٥–٧',
++        course: 'Scratch Jr',
++        text: 'أول لمسة للبرمجة — الطفل يركّب بلوكس ويعمل حكاية متحركة بنفسه.',
++        tags: ['بداية', 'بدون قراءة'],
+     },
+     {
+-        age: '8–10',
+-        label: 'مرحلة البناء',
+-        course: 'Scratch',
+-        icon: '🎮',
+-        color: '#00E676',
+-        benefits: ['يبني ألعاب بسيطة', 'يفهم الشروط والحلقات', 'يحل المشكلات بمنطق'],
+-        description: 'يصنع ألعاب ومشاريع تفاعلية بلغة بصرية احترافية'
++        key: '8-10',
++        age: '٨–١٠',
++        course: 'Scratch 3',
++        text: 'ألعاب وقصص تفاعلية — الطفل يبني أول لعبة كاملة ويجربها بنفسه.',
++        tags: ['تأسيس', 'مشروع نهائي'],
+     },
+     {
+-        age: '11–13',
+-        label: 'مرحلة التطوير',
+-        course: 'Python Basics',
+-        icon: '🐍',
+-        color: '#69F0AE',
+-        benefits: ['يكتب أكوادًا حقيقية', 'يفهم المتغيرات والدوال', 'يطور تفكيرًا خوارزميًا'],
+-        description: 'الانتقال للغات البرمجة النصية الحقيقية مع مشاريع ممتعة'
++        key: '11-13',
++        age: '١١–١٣',
++        course: 'MIT App Inventor',
++        text: 'يعمل تطبيق موبايل حقيقي ويجربه على تليفونه — وده اللي بيحمّس الأطفال.',
++        tags: ['تطبيقات', 'مشروع على الموبايل'],
+     },
+     {
+-        age: '14–16',
+-        label: 'مرحلة الاحتراف',
+-        course: 'Web / Robotics',
+-        icon: '🤖',
+-        color: '#64DD17',
+-        benefits: ['يبني مواقع ويب', 'يبرمج روبوتات', 'يفهم الذكاء الاصطناعي'],
+-        description: 'مشاريع متكاملة تجمع بين البرمجة والهندسة والإبداع'
+-    }
++        key: '14-16',
++        age: '١٤–١٦',
++        course: 'Python / Web',
++        text: 'كود حقيقي بإيده — بايثون أو HTML و CSS، ومشروع كامل في الآخر.',
++        tags: ['كود حقيقي', 'جاهز للي بعده'],
++    },
+ ];
+ 
+-// ─── Stats Data ───────────────────────────────────────────────────────────────
+-const stats = [
+-    { value: '2,500+', label: 'طالب نشط', icon: '👨‍🎓' },
+-    { value: '40+',    label: 'كورس متخصص', icon: '📚' },
+-    { value: '95%',    label: 'نسبة رضا الطلاب', icon: '⭐' },
+-    { value: '15+',    label: 'مدرب خبير', icon: '🏆' },
++// ─── Trust strip ──────────────────────────────────────────────────────────────
++const strip = [
++    { b: '+٥٤٠٠', rest: ' متابع على فيسبوك' },
++    { b: '٧', rest: ' كورسات من سكراتش للبايثون' },
++    { b: '٥', rest: ' طلاب كحد أقصى' },
++    { b: '١٠٠٪', rest: ' أونلاين لايف' },
+ ];
+ 
+-// ─── Testimonials Data ────────────────────────────────────────────────────────
+-const testimonials = [
++// ─── Three steps ──────────────────────────────────────────────────────────────
++const steps = [
+     {
+-        name: 'أحمد محمد',
+-        role: 'ولي أمر – طفل 9 سنوات',
+-        text: 'ابني بدأ بـ Scratch وبعد 3 أشهر بيبني ألعاب وبيشرحها لأصحابه. التغيير كان مذهل!',
+-        avatar: 'أ'
++        title: 'كلّمنا على واتساب',
++        text: 'قولنا سن الطفل ومستواه، ونرشحلك الكورس المناسب.',
++        icon: (
++            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
++                <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l2-4.6A8.4 8.4 0 1 1 21 11.5z" />
++            </svg>
++        ),
+     },
+     {
+-        name: 'سارة علي',
+-        role: 'طالبة – 14 سنة',
+-        text: 'تعلمت Python من هنا وعملت أول موقع ويب. المدرسين بيشرحوا بأسلوب سهل جداً.',
+-        avatar: 'س'
++        title: 'حصة تجريبية',
++        text: 'الطفل يدخل حصة حقيقية ويشوف طريقة الشرح قبل أي دفع.',
++        icon: (
++            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
++                <circle cx="12" cy="12" r="9" />
++                <path d="M12 7v5l3 2" />
++            </svg>
++        ),
+     },
+     {
+-        name: 'محمود حسن',
+-        role: 'ولي أمر – طفلة 7 سنوات',
+-        text: 'بنتي كانت خايفة من الكمبيوتر، دلوقتي بتلعب وبتبرمج في نفس الوقت. رائع!',
+-        avatar: 'م'
+-    }
++        title: 'يبدأ المسار',
++        text: 'ميعاد ثابت أسبوعي، ومتابعة تاسكات لحد المشروع النهائي.',
++        icon: (
++            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
++                <path d="M20 6L9 17l-5-5" />
++            </svg>
++        ),
++    },
+ ];
+ 
+-// ─── Programming Benefits ─────────────────────────────────────────────────────
+-const benefits = [
+-    { icon: '🧠', title: 'التفكير المنطقي', desc: 'البرمجة تعلم الطفل تحليل المشكلة وإيجاد حل خطوة بخطوة' },
+-    { icon: '🎯', title: 'حل المشكلات', desc: 'تطوير مهارة التعامل مع الأخطاء والتفكير الإبداعي' },
+-    { icon: '🤝', title: 'العمل الجماعي', desc: 'مشاريع مشتركة تنمي مهارات التواصل والتعاون' },
+-    { icon: '💡', title: 'الإبداع والابتكار', desc: 'تحويل الأفكار إلى منتجات حقيقية من البداية' },
+-    { icon: '📈', title: 'مهارات المستقبل', desc: 'أكثر من 65% من وظائف المستقبل ستحتاج مهارات تقنية' },
+-    { icon: '🎮', title: 'التعلم بالمتعة', desc: 'ألعاب وتحديات تجعل التعلم ممتعاً وغير مملّ' },
++// ─── Videos ───────────────────────────────────────────────────────────────────
++// Three clips from the Code Minds channel. Nothing autoplays: the parent sees a
++// thumbnail and an Arabic title, and the video only loads on click.
++const videos = [
++    { id: '6BHrCLCnj8A', title: 'مشروع الطالب أحمد عبدالله — كورس Scratch 3' },
++    { id: '3EQdyYmTaP4', title: 'مشروع الآلة الحاسبة — محمد مدحت' },
++    { id: 'lraKW0j1T3c', title: 'شرح الدالة التكرارية Recursion — نور' },
+ ];
+ 
+-// ─── Counter Hook ─────────────────────────────────────────────────────────────
+-function useCountUp(target: string, isVisible: boolean) {
+-    const [display, setDisplay] = useState('0');
+-    useEffect(() => {
+-        if (!isVisible) return;
+-        const numeric = parseInt(target.replace(/\D/g, ''));
+-        const suffix = target.replace(/[\d,]/g, '');
+-        let start = 0;
+-        const step = Math.ceil(numeric / 60);
+-        const timer = setInterval(() => {
+-            start += step;
+-            if (start >= numeric) { setDisplay(target); clearInterval(timer); }
+-            else setDisplay(start + suffix);
+-        }, 30);
+-        return () => clearInterval(timer);
+-    }, [isVisible, target]);
+-    return display;
+-}
++enum notificationStatus { success = "success", error = "error", warning = "warning" }
+ 
+ export default function HomePage() {
+     const [notifi, setNotifi] = useState({ text: '', status: notificationStatus.success, k: Date.now() });
+-    const [searchQuery, setSearchQuery] = useState('');
+-    const [activeRoadmap, setActiveRoadmap] = useState(0);
+-    const [email, setEmail] = useState('');
+-    const [subscribed, setSubscribed] = useState(false);
+-    const [statsVisible, setStatsVisible] = useState(false);
+-    const statsRef = useRef<HTMLElement>(null);
+-
+-    const showNotification = (message: string, status: notificationStatus) => {
+-        setNotifi({ text: message, status, k: Date.now() });
+-    };
++    const [hasCourses, setHasCourses] = useState(false);
++    const [progress, setProgress] = useState(0);
++    const trackRef = useRef<HTMLDivElement>(null);
+ 
+     useEffect(() => {
+         sendIpApi("home");
+     }, []);
+ 
+-    // Intersection Observer for stats counter
++    // The courses section shows its own Arabic empty state while the list is empty.
+     useEffect(() => {
+-        const observer = new IntersectionObserver(([entry]) => {
+-            if (entry.isIntersecting) setStatsVisible(true);
+-        }, { threshold: 0.3 });
+-        if (statsRef.current) observer.observe(statsRef.current);
+-        return () => observer.disconnect();
++        let cancelled = false;
++        getCourses()
++            .then((result) => {
++                if (cancelled || result instanceof Error) return;
++                const list = Array.isArray(result?.data) ? result.data : [];
++                setHasCourses(list.length > 0);
++            })
++            .catch(() => { /* the courses section already shows the empty state */ });
++        return () => { cancelled = true; };
+     }, []);
+ 
+-    const handleSearch = (e: React.FormEvent) => {
+-        e.preventDefault();
+-        if (searchQuery.trim()) {
+-            window.location.href = `/courses?search=${encodeURIComponent(searchQuery)}`;
+-        }
+-    };
++    // Scroll progress for the journey. Skipped entirely for reduced motion,
++    // where the CSS shows the four stages stacked instead.
++    useEffect(() => {
++        const el = trackRef.current;
++        if (!el) return;
++        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
++
++        let frame = 0;
++        const measure = () => {
++            frame = 0;
++            const rect = el.getBoundingClientRect();
++            const span = rect.height - window.innerHeight;
++            const value = span > 0 ? (-rect.top) / span : 0;
++            setProgress(Math.min(1, Math.max(0, value)));
++        };
++        const onScroll = () => {
++            if (frame) return;
++            frame = requestAnimationFrame(measure);
++        };
++
++        measure();
++        window.addEventListener('scroll', onScroll, { passive: true });
++        window.addEventListener('resize', onScroll);
++        return () => {
++            window.removeEventListener('scroll', onScroll);
++            window.removeEventListener('resize', onScroll);
++            if (frame) cancelAnimationFrame(frame);
++        };
++    }, []);
+ 
+-    const handleNewsletter = (e: React.FormEvent) => {
+-        e.preventDefault();
+-        if (email.trim()) {
+-            setSubscribed(true);
+-            showNotification('تم الاشتراك بنجاح! 🎉', notificationStatus.success);
+-        }
+-    };
++    // Which stage is on screen, and how far it is through its own fade.
++    const scaled = Math.min(progress * stages.length, stages.length - 0.0001);
++    const activeStage = Math.min(stages.length - 1, Math.floor(scaled));
++    const localProgress = scaled - Math.floor(scaled);
+ 
+-    const videoIdAhmed = "6BHrCLCnj8A";
+-    const videoIdNour = "lraKW0j1T3c";
+-    const roadmapId = "GwMWcLz78rM";
+-    const mohamedMedhatCalcId = "3EQdyYmTaP4";
++    const cardOpacity = (index: number) => {
++        if (index !== activeStage) return 0;
++        if (localProgress < 0.18) return localProgress / 0.18;
++        if (localProgress > 0.84) return Math.max(0, (1 - localProgress) / 0.16);
++        return 1;
++    };
+ 
+     return (
+-        <div className={styles.container}>
++        <div className={`${styles.container} cm-theme`}>
+             <Navbar />
+-            <Slider slides={sliderSlides} />
+ 
+-            {/* ── Hero Section ───────────────────────────────────────── */}
++            {/* ── Hero ──────────────────────────────────────────────── */}
+             <section className={styles.hero}>
+-                <div className={styles.heroContent}>
+-                    <h1 className={styles.heroTitle}>تعلّم بلا حدود</h1>
+-                    <p className={styles.heroSubtitle}>
+-                        ابدأ رحلتك في البرمجة مع آلاف الكورسات من مدربين خبراء —
+-                        مصممة خصيصاً لتناسب كل الأعمار
+-                    </p>
+-
+-                    {/* Search Bar */}
+-                    <form onSubmit={handleSearch} className={styles.searchBar}>
+-                        <input
+-                            type="text"
+-                            placeholder="ابحث عن كورس..."
+-                            value={searchQuery}
+-                            onChange={e => setSearchQuery(e.target.value)}
+-                            className={styles.searchInput}
+-                        />
+-                        <button type="submit" className={styles.searchBtn}>
+-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+-                                <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+-                            </svg>
+-                            بحث
+-                        </button>
+-                    </form>
++                <div className={styles.wrap}>
++                    <div className={styles.heroText}>
++                        <span className={styles.pill}>أكاديمية برمجة للأطفال — أونلاين لايف</span>
++                        <h1 className={styles.title}>
++                            مسار واضح لابنك<br />
++                            من <span className={styles.titleAccent}>٥ لـ ١٦ سنة</span>
++                        </h1>
++                        <p className={styles.sub}>
++                            مش كورس وخلاص. مسار كامل: كل سن ليه الكورس المناسب، والطفل بيتنقل من مستوى
++                            للتاني لحد ما يكتب كود بنفسه.
++                        </p>
++                        <div className={styles.cta}>
++                            <a href="#journey" className={styles.btnPrimary}>شوف مسار ابنك</a>
++                            <a href={WHATSAPP_TRIAL_URL} target="_blank" rel="noopener noreferrer" className={styles.btnGhost}>
++                                احجز حصة تجريبية
++                            </a>
++                        </div>
++                        <div className={styles.chips}>
++                            <span className={styles.chip}>✓ حصص لايف أونلاين</span>
++                            <span className={styles.chip}>✓ ٥ طلاب كحد أقصى</span>
++                            <span className={styles.chip}>✓ شهادة لكل مستوى</span>
++                        </div>
++                    </div>
+ 
+-                    <Link href="/courses" className={styles.ctaButton}>
+-                        <span className={styles.ctaText}>استكشف الكورسات</span>
+-                        <svg className={styles.ctaIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+-                            <path d="M5 12h14M12 5l7 7-7 7" />
+-                        </svg>
+-                    </Link>
++                    <div className={styles.heroArt}>
++                        <div className={styles.codeCard}>
++                            <div><b>print</b>(&quot;أهلاً يا بطل&quot;)</div>
++                            <div><b>for</b> i <b>in</b> range(3):</div>
++                            <div>&nbsp;&nbsp;&nbsp;&nbsp;<b>print</b>(&quot;أنا ببرمج!&quot;)</div>
++                        </div>
++                        <div className={styles.badge}>مشروع الطفل الأول في ٤ حصص</div>
++                    </div>
+                 </div>
+             </section>
+ 
+-            {/* ── Stats Section ──────────────────────────────────────── 
+-                        <section className={styles.statsSection} ref={statsRef}>
+-                {stats.map((stat, i) => (
+-                    <StatCard key={i} stat={stat} isVisible={statsVisible} />
+-                ))}
+-            </section>
+-            
+-            */}
+-
+-
+-            {/* ── Road Map Section ───────────────────────────────────── */}
+-            <section className={styles.roadmapSection}>
+-                <div className={styles.sectionHeader}>
+-                    <span className={styles.sectionBadge}>خارطة الطريق</span>
+-                    <h2>رحلة طفلك في البرمجة</h2>
+-                    <p>كورسات مصممة لكل مرحلة عمرية — من الاستكشاف حتى الاحتراف</p>
++            {/* ── Trust strip ───────────────────────────────────────── */}
++            <div className={styles.strip}>
++                <div className={styles.stripInner}>
++                    {strip.map((item) => (
++                        <span key={item.rest} className={styles.stripItem}>
++                            <b>{item.b}</b>{item.rest}
++                        </span>
++                    ))}
++                </div>
++            </div>
++
++            {/* ── Journey ───────────────────────────────────────────── */}
++            <section className={styles.journey} id="journey">
++                <div className={styles.wrap}>
++                    <div className={styles.head}>
++                        <div className={styles.kicker}>المسار</div>
++                        <h2 className={styles.headH2}>ابنك بيبدأ منين وبيوصل لفين</h2>
++                        <p className={styles.headP}>كل ما تنزل، تشوف السن اللي بعده والكورس اللي هياخده.</p>
++                    </div>
+                 </div>
+ 
+-                {/* Timeline */}
+-                <div className={styles.roadmapTimeline}>
+-                    {roadmapSteps.map((step, i) => (
+-                        <div
+-                            key={i}
+-                            className={`${styles.roadmapStep} ${activeRoadmap === i ? styles.roadmapStepActive : ''}`}
+-                            onClick={() => setActiveRoadmap(i)}
+-                            style={{ '--step-color': step.color } as React.CSSProperties}
+-                        >
+-                            <div className={styles.stepDot}>
+-                                <span className={styles.stepIcon}>{step.icon}</span>
+-                            </div>
+-                            {i < roadmapSteps.length - 1 && <div className={styles.stepLine} />}
+-                            <div className={styles.stepLabel}>
+-                                <span className={styles.stepAge}>{step.age} سنة</span>
+-                                <span className={styles.stepName}>{step.label}</span>
++                <div className={styles.journeyTrack} ref={trackRef}>
++                    <div className={styles.journeySticky}>
++                        <div className={styles.journeyInner}>
++                            <div className={styles.rail} aria-hidden="true">
++                                <span className={styles.railLine} />
++                                {stages.map((stage, i) => (
++                                    <span
++                                        key={stage.key}
++                                        className={`${styles.node} ${i === activeStage ? styles.nodeOn : ''}`}
++                                        style={{ top: `${(i + 0.5) * (100 / stages.length)}%` }}
++                                    />
++                                ))}
++                                <span className={styles.train} style={{ top: `${progress * 100}%` }}>
++                                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
++                                        <rect x="5" y="3" width="14" height="13" rx="4" />
++                                        <circle cx="9" cy="9" r="1.3" fill="currentColor" stroke="none" />
++                                        <circle cx="15" cy="9" r="1.3" fill="currentColor" stroke="none" />
++                                        <path d="M8 19l-2 2M16 19l2 2M5 16h14" />
++                                    </svg>
++                                </span>
+                             </div>
+-                        </div>
+-                    ))}
+-                </div>
+ 
+-                {/* Detail Card */}
+-                <div className={styles.roadmapDetail} key={activeRoadmap}>
+-                    <div className={styles.roadmapDetailLeft}>
+-                        <span className={styles.detailIcon}>{roadmapSteps[activeRoadmap].icon}</span>
+-                        <h3>{roadmapSteps[activeRoadmap].course}</h3>
+-                        <p className={styles.detailAge}>{roadmapSteps[activeRoadmap].age} سنة — {roadmapSteps[activeRoadmap].label}</p>
+-                        <p className={styles.detailDesc}>{roadmapSteps[activeRoadmap].description}</p>
+-                        <Link href="/courses" className={styles.detailBtn}>ابدأ الآن ←</Link>
+-                    </div>
+-                    <div className={styles.roadmapDetailRight}>
+-                        <h4>ماذا سيتعلم طفلك؟</h4>
+-                        <ul className={styles.benefitsList}>
+-                            {roadmapSteps[activeRoadmap].benefits.map((b, j) => (
+-                                <li key={j} className={styles.benefitItem}>
+-                                    <span className={styles.checkIcon}>✓</span> {b}
+-                                </li>
++                            {stages.map((stage, i) => (
++                                <div
++                                    key={stage.key}
++                                    className={`${styles.stage} ${i === activeStage ? styles.stageOn : ''}`}
++                                    style={{ opacity: cardOpacity(i) }}
++                                    aria-hidden={i !== activeStage}
++                                >
++                                    <div className={styles.stageAge}>
++                                        <div className={styles.stageAgeNum}>{stage.age}</div>
++                                        <div className={styles.stageAgeLabel}>سنة</div>
++                                    </div>
++                                    <article className={styles.stageCard}>
++                                        <span className={styles.cardAge}>{stage.age} سنة</span>
++                                        <h3>{stage.course}</h3>
++                                        <p>{stage.text}</p>
++                                        <div className={styles.stageTags}>
++                                            {stage.tags.map((t) => (
++                                                <span key={t} className={styles.tag}>{t}</span>
++                                            ))}
++                                        </div>
++                                    </article>
++                                </div>
+                             ))}
+-                        </ul>
++                        </div>
++                        <div className={styles.hint}>كمّل نزول ↓</div>
+                     </div>
+                 </div>
+             </section>
+ 
+-            {/* ── Programming Benefits ───────────────────────────────── */}
+-            <section className={styles.benefitsSection}>
+-                <div className={styles.sectionHeader}>
+-                    <span className={styles.sectionBadge}>لماذا البرمجة؟</span>
+-                    <h2>فوائد تعليم البرمجة للأطفال</h2>
+-                    <p>أكثر من مجرد كود — البرمجة تبني شخصية الطفل وتفتح له أبواباً لا تُعدّ</p>
+-                </div>
+-                <div className={styles.benefitsGrid}>
+-                    {benefits.map((b, i) => (
+-                        <div key={i} className={styles.benefitCard} style={{ animationDelay: `${i * 0.1}s` }}>
+-                            <span className={styles.benefitIcon}>{b.icon}</span>
+-                            <h3>{b.title}</h3>
+-                            <p>{b.desc}</p>
++            {/* ── Courses ───────────────────────────────────────────── */}
++            <section className={styles.section} id="courses">
++                <div className={styles.wrap}>
++                    <div className={styles.head}>
++                        <div className={styles.kicker}>الكورسات</div>
++                        <h2 className={styles.headH2}>اختر الكورس المناسب</h2>
++                    </div>
++                    <Courses embedded />
++                    {hasCourses && (
++                        <div className={styles.coursesCta}>
++                            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
++                                {WHATSAPP_LABEL}
++                            </a>
+                         </div>
+-                    ))}
+-                </div>
+-            </section>
+-
+-            {/* ── Courses Section ────────────────────────────────────── */}
+-            <section className={styles.coursesWrapper}>
+-                <div className={styles.sectionHeader}>
+-                    <span className={styles.sectionBadge}>الكورسات</span>
+-                    <h2>اختر الكورس المناسب</h2>
++                    )}
+                 </div>
+-                <Courses />
+             </section>
+ 
+-            {/* ── YouTube Section ────────────────────────────────────── */}
+-            <section className={styles.youtube}>
+-                <div className={styles.sectionHeader}>
+-                    <span className={styles.sectionBadge}>شاهد وتعلّم</span>
+-                    <h2>نموذج من محتوانا</h2>
+-                </div>
+-
+-                <div className={styles.videoGrid}>
+-                    <div className={styles.videoWrapper}>
+-                        <iframe
+-                            src={`https://www.youtube.com/embed/${videoIdAhmed}?autoplay=1&mute=1`}
+-                            title="YouTube video player"
+-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+-                            referrerPolicy="strict-origin-when-cross-origin"
+-                            allowFullScreen
+-                        />
+-                    </div>
+-
+-                    <div className={styles.videoWrapper}>
+-                        <iframe
+-                            src={`https://www.youtube.com/embed/${mohamedMedhatCalcId}?autoplay=1&mute=1`}
+-                            title="YouTube video player"
+-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+-                            referrerPolicy="strict-origin-when-cross-origin"
+-                            allowFullScreen
+-                        />
+-                    </div>
+-
+-                    <div className={styles.videoWrapper}>
+-                        <iframe
+-                            src={`https://www.youtube.com/embed/${roadmapId}?autoplay=1&mute=1`}
+-                            title="YouTube video player"
+-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+-                            referrerPolicy="strict-origin-when-cross-origin"
+-                            allowFullScreen
+-                        />
++            {/* ── Three steps ───────────────────────────────────────── */}
++            <section className={styles.section}>
++                <div className={styles.wrap}>
++                    <div className={styles.head}>
++                        <div className={styles.kicker}>إزاي بيمشي</div>
++                        <h2 className={styles.headH2}>٣ خطوات وابنك يبدأ</h2>
+                     </div>
+-
+-                    <div className={styles.videoWrapper}>
+-                        <iframe
+-                            src={`https://www.youtube.com/embed/${videoIdNour}?autoplay=1&mute=1`}
+-                            title="YouTube video player"
+-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+-                            referrerPolicy="strict-origin-when-cross-origin"
+-                            allowFullScreen
+-                        />
++                    <div className={styles.grid3}>
++                        {steps.map((step) => (
++                            <div key={step.title} className={styles.card2}>
++                                <div className={styles.icon}>{step.icon}</div>
++                                <h3>{step.title}</h3>
++                                <p>{step.text}</p>
++                            </div>
++                        ))}
+                     </div>
+                 </div>
+             </section>
+-            {/* ── Features Section ───────────────────────────────────── */}
+-            <section className={styles.features}>
+-                <div className={styles.sectionHeader}>
+-                    <span className={styles.sectionBadge}>مميزاتنا</span>
+-                    <h2>لماذا تختارنا؟</h2>
+-                </div>
+-                <div className={styles.featureGrid}>
+-                    <div className={styles.featureCard}>
+-                        <div className={styles.featureIconWrap}>🎓</div>
+-                        <h3>مدربون خبراء</h3>
+-                        <p>تعلم من متخصصين بخبرة سنوات في تعليم الأطفال البرمجة</p>
+-                    </div>
+-                    <div className={styles.featureCard}>
+-                        <div className={styles.featureIconWrap}>⏱️</div>
+-                        <h3>تعلم مرن</h3>
+-                        <p>ادرس في أي وقت وأي مكان بالسرعة التي تناسب طفلك</p>
++
++            {/* ── Videos ────────────────────────────────────────────── */}
++            <section className={styles.section}>
++                <div className={styles.wrap}>
++                    <div className={styles.head}>
++                        <div className={styles.kicker}>شاهد وتعلّم</div>
++                        <h2 className={styles.headH2}>مشاريع من طلابنا</h2>
+                     </div>
+-                    <div className={styles.featureCard}>
+-                        <div className={styles.featureIconWrap}>🎯</div>
+-                        <h3>تعلم تفاعلي</h3>
+-                        <p>محتوى تفاعلي وتحديات عملية مع تغذية راجعة فورية</p>
++                    <div className={styles.videoGrid}>
++                        {videos.map((video) => (
++                            <VideoCard key={video.id} video={video} />
++                        ))}
+                     </div>
+                 </div>
+             </section>
+ 
+-            {/* ── Testimonials Section ─────────────────────────────────
+-            
+-
+-                        <section className={styles.testimonialsSection}>
+-                <div className={styles.sectionHeader}>
+-                    <span className={styles.sectionBadge}>آراء الطلاب</span>
+-                    <h2>ماذا يقول طلابنا؟</h2>
+-                </div>
+-                <div className={styles.testimonialsGrid}>
+-                    {testimonials.map((t, i) => (
+-                        <div key={i} className={styles.testimonialCard}>
+-                            <div className={styles.testimonialQuote}>"</div>
+-                            <p className={styles.testimonialText}>{t.text}</p>
+-                            <div className={styles.testimonialAuthor}>
+-                                <div className={styles.testimonialAvatar}>{t.avatar}</div>
+-                                <div>
+-                                    <strong>{t.name}</strong>
+-                                    <span>{t.role}</span>
+-                                </div>
+-                            </div>
++            {/* ── WhatsApp band ─────────────────────────────────────── */}
++            <section className={styles.section}>
++                <div className={styles.wrap}>
++                    <div className={styles.band}>
++                        <div>
++                            <h2>جاهز تبدأ بابنك؟</h2>
++                            <p>ابعتلنا على واتساب وقولنا سنه، ونرشحلك الكورس المناسب في دقايق.</p>
+                         </div>
+-                    ))}
+-                </div>
+-            </section>
+-            
+-            */}
+-
+-
+-            {/* ── Newsletter Section ─────────────────────────────────── */}
+-            <section className={styles.newsletterSection}>
+-                <div className={styles.newsletterContent}>
+-                    <span className={styles.newsletterIcon}>📬</span>
+-                    <h2>ابقَ على اطلاع</h2>
+-                    <p>اشترك في نشرتنا البريدية واحصل على آخر الكورسات والنصائح لتعليم أطفالك البرمجة</p>
+-                    {subscribed ? (
+-                        <div className={styles.subscribedMsg}>✅ شكراً! تم اشتراكك بنجاح.</div>
+-                    ) : (
+-                        <form onSubmit={handleNewsletter} className={styles.newsletterForm}>
+-                            <input
+-                                type="email"
+-                                placeholder="أدخل بريدك الإلكتروني"
+-                                value={email}
+-                                onChange={e => setEmail(e.target.value)}
+-                                required
+-                                className={styles.newsletterInput}
+-                            />
+-                            <button type="submit" className={styles.newsletterBtn}>اشترك الآن</button>
+-                        </form>
+-                    )}
+-                </div>
+-            </section>
+-
+-            {/* ── Final CTA ──────────────────────────────────────────── */}
+-            <section className={styles.cta}>
+-                <div className={styles.ctaInner}>
+-                    <h2>هل أنت مستعد للبدء؟</h2>
+-                    <p>انضم لآلاف الطلاب حول العالم وابدأ رحلة التعلم اليوم.</p>
+-                    <Link href="/signup" className={styles.ctaButton}>
+-                        سجّل الآن مجاناً
+-                    </Link>
++                        <div className={styles.bandActions}>
++                            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={styles.btnPrimary}>
++                                {WHATSAPP_LABEL}
++                            </a>
++                            <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className={styles.bandSocial}>
++                                تابعنا على فيسبوك
++                            </a>
++                        </div>
++                    </div>
+                 </div>
+             </section>
+ 
+@@ -446,14 +352,38 @@ export default function HomePage() {
+     );
+ }
+ 
+-// ─── Stat Card Component ──────────────────────────────────────────────────────
+-function StatCard({ stat, isVisible }: { stat: typeof stats[0]; isVisible: boolean }) {
+-    const display = useCountUp(stat.value, isVisible);
++// ─── Video Card ───────────────────────────────────────────────────────────────
++// Thumbnail first, iframe only after the parent clicks. No autoplay on load.
++function VideoCard({ video }: { video: { id: string; title: string } }) {
++    const [playing, setPlaying] = useState(false);
+     return (
+-        <div className={styles.statCard}>
+-            <span className={styles.statIcon}>{stat.icon}</span>
+-            <span className={styles.statValue}>{display}</span>
+-            <span className={styles.statLabel}>{stat.label}</span>
++        <div className={styles.videoCard}>
++            <div className={styles.videoFrame}>
++                {playing ? (
++                    <iframe
++                        src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
++                        title={video.title}
++                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
++                        referrerPolicy="strict-origin-when-cross-origin"
++                        allowFullScreen
++                    />
++                ) : (
++                    <button
++                        type="button"
++                        className={styles.videoThumb}
++                        onClick={() => setPlaying(true)}
++                        aria-label={`تشغيل الفيديو: ${video.title}`}
++                    >
++                        <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={video.title} loading="lazy" />
++                        <span className={styles.playBtn} aria-hidden="true">
++                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
++                                <path d="M8 5v14l11-7z" />
++                            </svg>
++                        </span>
++                    </button>
++                )}
++            </div>
++            <p className={styles.videoTitle}>{video.title}</p>
+         </div>
+     );
+-}
+\ No newline at end of file
++}
+diff --git a/app/theme.css b/app/theme.css
+new file mode 100644
+index 0000000..1d93ae6
+--- /dev/null
++++ b/app/theme.css
+@@ -0,0 +1,86 @@
++/* ═══════════════════════════════════════════════════════════════
++   CodeMinds theme — the one stylesheet every page can adopt.
++   Import it once (app/layout.tsx) and wrap a page in `.cm-theme`.
++   Nothing here is page specific: colours live in variables only.
++   ═══════════════════════════════════════════════════════════════ */
++
++:root {
++  /* ── Brand colours (light) ─────────────────────────────────── */
++  --cm-g900: #06301f;   /* deep green */
++  --cm-g700: #0b6b43;
++  --cm-g600: #128a55;   /* green */
++  --cm-g500: #16a34a;   /* accent */
++  --cm-g400: #22c55e;
++  --cm-mint: #e9f7ef;
++  --cm-mint2: #f4fbf7;  /* off-white */
++
++  /* ── Roles (light) ─────────────────────────────────────────── */
++  --cm-bg: #ffffff;
++  --cm-bg-soft: var(--cm-mint2);
++  --cm-surface: #ffffff;
++  --cm-ink: #0d1f18;
++  --cm-muted: #5a6b63;
++  --cm-line: #d9ebe1;
++  --cm-heading: var(--cm-g900);
++  --cm-brand: var(--cm-g600);
++  --cm-brand-deep: var(--cm-g900);
++  --cm-accent: var(--cm-g500);
++  --cm-on-brand: #ffffff;
++  --cm-on-brand-soft: #cfe9db;
++  --cm-shadow-card: 0 10px 26px rgba(6, 48, 31, 0.06);
++  --cm-shadow-lift: 0 18px 40px rgba(6, 48, 31, 0.1);
++  --cm-shadow-brand: 0 8px 22px rgba(18, 138, 85, 0.28);
++  --cm-font-ar: 'Noto Sans Arabic', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
++}
++
++/* ── Dark theme: green on near-black, same accent ────────────── */
++[data-theme='dark'] {
++  --cm-bg: #06120c;
++  --cm-bg-soft: #08180f;
++  --cm-surface: #0b1e14;
++  --cm-ink: #e7f5ec;
++  --cm-muted: #9db5a8;
++  --cm-line: #1c3a29;
++  --cm-heading: #eafaf1;
++  --cm-brand: #16a34a;
++  --cm-brand-deep: #04150e;
++  --cm-accent: #16a34a;
++  --cm-mint: #0f2b1d;
++  --cm-mint2: #0b1f15;
++  --cm-on-brand: #ffffff;
++  --cm-on-brand-soft: #9fd3b6;
++  --cm-shadow-card: 0 10px 26px rgba(0, 0, 0, 0.35);
++  --cm-shadow-lift: 0 18px 40px rgba(0, 0, 0, 0.45);
++  --cm-shadow-brand: 0 8px 22px rgba(0, 0, 0, 0.45);
++}
++
++/* ── Scope: a page opts in by wrapping itself in .cm-theme ───── */
++/* These are the names the older pages and shared components already use,
++   so one class is enough to put an existing page on the new palette. */
++.cm-theme {
++  --background: var(--cm-bg);
++  --foreground: var(--cm-ink);
++  --text: var(--cm-ink);
++  --text-light: var(--cm-muted);
++  --primary: var(--cm-accent);
++  --primary-dark: var(--cm-brand);
++  --secondary: var(--cm-g400);
++  --accent-color: var(--cm-accent);
++  --border: var(--cm-line);
++  --card-bg: var(--cm-surface);
++  --nav-bg: var(--cm-surface);
++  --nav-text: var(--cm-ink);
++  --input-bg: var(--cm-surface);
++  --input-border: var(--cm-line);
++  --hover-bg: var(--cm-mint);
++  --card-shadow: rgba(6, 48, 31, 0.12);
++
++  background-color: var(--cm-bg);
++  color: var(--cm-ink);
++  font-family: var(--cm-font-ar);
++}
++
++.cm-theme ::selection {
++  background: var(--cm-mint);
++  color: var(--cm-g900);
++}
