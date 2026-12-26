@@ -51,8 +51,10 @@ const getCourseById = async (id: string): Promise<Course | Error> => {
 
 const deleteCourse = async (id: string): Promise<{ message: string } | Error> => {
     try {
+        const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
         const response = await fetch(`${baseUrl}/courses/${id}`, {
-            method: 'DELETE'
+            method: 'DELETE',
+            headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         if (!response.ok) throw new Error('Failed to delete course');
         const data = await response.json();

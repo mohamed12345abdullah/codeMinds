@@ -11,6 +11,20 @@ import {back_end_base_url} from "@/config/config"
 const baseUrl = `${back_end_base_url}api`;
 // لو عندك baseUrl ثابت
 // const baseUrl = "http://localhost:4000/api";
+
+// كل مسارات الكتابة على الكورسات محمية بـ router.use(auth) في الباك إند،
+// فلازم نبعت التوكن مع الطلب. من غيره الباك إند بيرجع 401 وما بيتحفظش حاجة.
+const authHeaders = (): Record<string, string> => {
+  const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
+// رسالة الخطأ الحقيقية من الباك إند بدل رسالة عامة.
+const errorFrom = async (response: Response, fallback: string) => {
+  const body = await response.json().catch(() => null);
+  return new Error(body?.message || fallback);
+};
+
 interface FormDataType {
   _id: string;
   title: string;
@@ -54,12 +68,21 @@ const CourseForm = () => {
     }
   };
 
+  const [saveError, setSaveError] = useState("");
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (formData._id) {
-      await updateCourse(formData);
-    } else {
-      await createCourse(formData);
+    setSaveError("");
+    try {
+      if (formData._id) {
+        await updateCourse(formData);
+      } else {
+        await createCourse(formData);
+      }
+    } catch (error) {
+      // لو الحفظ فشل نفضل فاتحين الفورم ونوري الخطأ، بدل ما نقفله كأنه نجح.
+      setSaveError(error instanceof Error ? error.message : "فشل الحفظ");
+      return;
     }
     closeModal();
     setFormData({
@@ -107,10 +130,11 @@ const createCourse = async (params: FormDataType) => {
     console.log(formData);
     const response = await fetch(`${baseUrl}/courses`, {
       method: "POST",
+      headers: authHeaders(),
       body: formData,
     });
 
-    if (!response.ok) throw new Error("Failed to create course");
+    if (!response.ok) throw await errorFrom(response, "فشل إنشاء الكورس");
 
     const data = await response.json();
     console.log("Course created:", data);
@@ -118,6 +142,7 @@ const createCourse = async (params: FormDataType) => {
     return data;
   } catch (error) {
     console.error("Error creating course:", error);
+    throw error;
   }
 };
 
@@ -133,10 +158,11 @@ const updateCourse = async (params: FormDataType) => {
     console.log(formData);
     const response = await fetch(`${baseUrl}/courses/${params._id}`, {
       method: "PUT",
+      headers: authHeaders(),
       body: formData,
     });
 
-    if (!response.ok) throw new Error("Failed to update course");
+    if (!response.ok) throw await errorFrom(response, "فشل تحديث الكورس");
 
     const data = await response.json();
     console.log("Course updated:", data);
@@ -144,6 +170,7 @@ const updateCourse = async (params: FormDataType) => {
     return data;
   } catch (error) {
     console.error("Error updating course:", error);
+    throw error;
   }
 };
 
@@ -222,6 +249,10 @@ const handleUpdateCourse = async (course: courseType) => {
         onChange={handleChange}
         className="course-input"
       />
+
+      {saveError && (
+        <p style={{ color: "#b00020", margin: "8px 0" }}>{saveError}</p>
+      )}
 
       <button
         type="submit"
